@@ -9,14 +9,28 @@ interface FeatureCardsSectionProps {
   handleNavbarClick: () => void;
 }
 
-const CheckmarkIcon = () => (
-  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-    <path
-      fillRule="evenodd"
-      d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 011.414-1.42l2.543 2.543 6.543-6.543a1 1 0 011.414 0z"
-      clipRule="evenodd"
-    />
-  </svg>
+const WavyArrowConnector: React.FC<{
+  lineRef: React.RefObject<SVGPathElement | null>;
+  headRef: React.RefObject<SVGPathElement | null>;
+}> = ({ lineRef, headRef }) => (
+  <div className="card-connector" aria-hidden="true">
+    <svg width="84" height="189" viewBox="0 0 84 189" fill="none">
+      <path
+        ref={lineRef}
+        stroke="#0A0F23"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        ref={headRef}
+        stroke="#0A0F23"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </div>
 );
 
 export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
@@ -27,13 +41,15 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
   handleNavbarClick,
 }) => {
   const navigate = useNavigate();
-  const lineRef = useRef<SVGPathElement>(null);
-  const headRef = useRef<SVGPathElement>(null);
+  const introLineRef = useRef<SVGPathElement>(null);
+  const introHeadRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    const line = lineRef.current;
-    const head = headRef.current;
-    if (!line || !head) return;
+    const arrows = [
+      { line: introLineRef.current, head: introHeadRef.current },
+    ].filter((a): a is { line: SVGPathElement; head: SVGPathElement } => Boolean(a.line && a.head));
+
+    if (arrows.length === 0) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let phase = 0;
@@ -45,6 +61,10 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       return t * t * (3 - 2 * t);
     };
 
+    const tipY = 174;
+    const headD =
+      'M 30.5 ' + (tipY - 12.5).toFixed(2) + ' L 42 ' + tipY.toFixed(2) + ' L 53.5 ' + (tipY - 12.5).toFixed(2);
+
     const drawFrame = () => {
       let d = '';
       for (let i = 0; i <= 90; i++) {
@@ -54,12 +74,10 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         const x = 42 + 4 * env * Math.sin(u * 4.4 * Math.PI * 2 - phase * 3.2);
         d += (i === 0 ? 'M ' : ' L ') + x.toFixed(2) + ' ' + y.toFixed(2);
       }
-      line.setAttribute('d', d);
-      const tipY = 174;
-      head.setAttribute(
-        'd',
-        'M 30.5 ' + (tipY - 12.5).toFixed(2) + ' L 42 ' + tipY.toFixed(2) + ' L 53.5 ' + (tipY - 12.5).toFixed(2)
-      );
+      for (const arrow of arrows) {
+        arrow.line.setAttribute('d', d);
+        arrow.head.setAttribute('d', headD);
+      }
     };
 
     if (prefersReducedMotion) {
@@ -109,56 +127,55 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       </header>
 
       <section className="section-colecciones">
-        {/* Tarjeta 1: Precio único */}
-        <article className="title-group">
-          <h2 className="section-title">
-            <span className="word-blue">Sin pagar</span> de más
+        {/* Título editorial introductorio antes de las tarjetas */}
+        <div className="section-intro">
+          <p className="section-intro-kicker">Olvídate de tender y doblar</p>
+          <h2 className="section-intro-title">
+            Te la entregamos
+            <br />
+            lista para guardar
           </h2>
-          <p className="subtitle-desc">
-            Si cabe en el cesto, se lava al mismo precio. No importa el peso ni la cantidad.
-          </p>
-          <div className="card-tray card-tray--single">
-            <span className="card-tray-item">
-              <CheckmarkIcon />
-              <span>Incluye secado y doblado</span>
-            </span>
-          </div>
-        </article>
-
-        {/* Flecha ondulada animada que conecta la primera tarjeta con la segunda */}
-        <div className="card-connector" aria-hidden="true">
-          <svg id="flecha-ondulada" width="84" height="189" viewBox="0 0 84 189" fill="none">
-            <path
-              ref={lineRef}
-              id="fo-linea"
-              stroke="#0A0F23"
-              strokeWidth="3.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              ref={headRef}
-              id="fo-punta"
-              stroke="#0A0F23"
-              strokeWidth="3.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
         </div>
 
-        {/* Tarjeta 2: Entrega */}
-        <article className="title-group">
-          <h2 className="section-title">
-            <span className="word-blue">Sin salir</span> de casa
-          </h2>
-          <p className="subtitle-desc">Pasamos por tu ropa sucia y te la devolvemos limpia en 24 horas.</p>
-          <div className="card-tray card-tray--single">
-            <span className="card-tray-item">
-              <CheckmarkIcon />
-              <span>Servicio a domicilio gratis</span>
-            </span>
+        {/* Flecha ondulada animada que conecta el título con la tarjeta Sin pagar de más */}
+        <WavyArrowConnector lineRef={introLineRef} headRef={introHeadRef} />
+
+        {/* Tarjeta 1: Precio único */}
+        <article className="title-group title-group--editorial">
+          <div className="editorial-header">
+            <h2 className="section-title">
+              <span className="word-blue">Sin sorpresas</span>
+              <br />
+              en el precio
+            </h2>
+            <div className="editorial-stat" aria-label="95 pesos por carga">
+              <span className="editorial-stat-value">
+                <span className="editorial-stat-currency">$</span>95
+              </span>
+              <span className="editorial-stat-caption">por carga</span>
+            </div>
           </div>
+          <p className="subtitle-desc">
+            Desde antes ya sabes cuánto vas a pagar. Si cabe en el cesto, cuesta lo mismo.
+          </p>
+        </article>
+
+        {/* Tarjeta 2: Entrega */}
+        <article className="title-group title-group--editorial">
+          <div className="editorial-header">
+            <h2 className="section-title">
+              <span className="word-blue">Sin salir</span>
+              <br />
+              de casa
+            </h2>
+            <div className="editorial-stat" aria-label="0 pesos de envío">
+              <span className="editorial-stat-value">
+                <span className="editorial-stat-currency">$</span>0
+              </span>
+              <span className="editorial-stat-caption">de envío</span>
+            </div>
+          </div>
+          <p className="subtitle-desc">Agendas desde tu celular, con recolección y entrega a domicilio gratis.</p>
         </article>
       </section>
     </div>

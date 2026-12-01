@@ -9,6 +9,7 @@ import { dismissKeyboard } from '../utils/keyboard';
 // Modular Landing Subcomponents
 import { HeroSection } from '../components/landing/HeroSection';
 import { FeatureCardsSection } from '../components/landing/FeatureCardsSection';
+import { ConversionSections } from '../components/landing/ConversionSections';
 import { RegistrationBottomSheet } from '../components/landing/RegistrationBottomSheet';
 
 export default function Landing() {
@@ -312,6 +313,22 @@ export default function Landing() {
     setFormError(null);
   };
 
+  const handleRequestBasketFromBottom = () => {
+    if (!preferredTime) {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(0, 0, 0, 0);
+      const isTomorrow = now.getHours() >= 21;
+      if (isTomorrow) target.setDate(target.getDate() + 1);
+      const weekday = target.toLocaleDateString('es-ES', { weekday: 'long' });
+      const dayNum = target.getDate();
+      const monthShort = target.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+      const text = `${weekday}, ${dayNum} ${monthShort}`;
+      setPreferredTime(isTomorrow ? `MAÑANA (${text})` : `HOY (${text})`);
+    }
+    openBottomSheet();
+  };
+
   const handlePhoneBlur = async () => {
     if (!phone || phone.length < 5) return;
     try {
@@ -514,6 +531,12 @@ export default function Landing() {
         handleNavbarPointerDown={handleNavbarPointerDown}
         handleNavbarPointerUpOrLeave={handleNavbarPointerUpOrLeave}
         handleNavbarClick={handleNavbarClick}
+      />
+
+      {/* 3. Secciones de conversión: Cómo funciona, Preguntas frecuentes, CTA final y Footer */}
+      <ConversionSections
+        onRequestBasket={handleRequestBasketFromBottom}
+        onScrollToTop={handleNavbarClick}
       />
 
       {/* 3. Bottom Sheet de Registro / Verificación */}
