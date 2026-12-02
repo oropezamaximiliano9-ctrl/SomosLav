@@ -276,8 +276,17 @@ body.sheet-scroll-locked #app-scroll-container {
   top: 0;
   left: 0;
   right: 0;
-  height: calc(328 * var(--u));
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.42) 35%, rgba(0, 0, 0, 0.30) 50%, rgba(0, 0, 0, 0) 100%);
+  height: calc(336 * var(--u));
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.31) 18%,
+    rgba(0, 0, 0, 0.23) 36%,
+    rgba(0, 0, 0, 0.14) 54%,
+    rgba(0, 0, 0, 0.065) 72%,
+    rgba(0, 0, 0, 0.018) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
   pointer-events: none;
 }
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import heroCestoYute from '../../assets/images/hero_cesto_sin_brazo_1796233316115.jpg';
+import heroCestoYute from '../../assets/images/hero_cesto_sin_brazo_v2.jpg';
 import { DatePickerBottomSheet } from './DatePickerBottomSheet';
 
 const DATE_CONFIG = {
