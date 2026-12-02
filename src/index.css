@@ -257,7 +257,7 @@ body.sheet-scroll-locked #app-scroll-container {
   display: flex;
   flex-direction: column;
   z-index: 0;
-  background-color: #2b2622;
+  background-color: #3c464f;
 }
 
 .hero-bg {
@@ -658,7 +658,7 @@ body.sheet-scroll-locked #app-scroll-container {
 .section-colecciones {
   position: relative;
   width: 100%;
-  padding: calc(12 * var(--u)) calc(22 * var(--u)) calc(24 * var(--u));
+  padding: 0 calc(22 * var(--u)) calc(24 * var(--u));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -671,7 +671,7 @@ body.sheet-scroll-locked #app-scroll-container {
 .section-intro {
   width: 100%;
   max-width: calc(384 * var(--u));
-  padding: calc(6 * var(--u)) 0 calc(8 * var(--u));
+  padding: 0 0 calc(6 * var(--u));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -681,20 +681,20 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .section-intro-kicker {
   font-family: "Geist", sans-serif;
-  font-size: calc(16 * var(--u));
-  font-weight: 500;
+  font-size: calc(17 * var(--u));
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: rgba(10, 15, 35, 0.56);
+  color: #2B2E3B;
   text-align: center;
-  margin: 0 0 calc(7 * var(--u));
+  margin: 0 0 calc(8 * var(--u));
 }
 
 .section-intro-title {
   font-family: "Inter", sans-serif;
-  font-size: calc(34 * var(--u));
-  font-weight: 600;
-  line-height: 1.06;
+  font-size: calc(32 * var(--u));
+  font-weight: 700;
+  line-height: 1.09;
   letter-spacing: -0.04em;
   color: #0A0F23;
   text-align: center;
@@ -738,7 +738,7 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .card-connector svg {
   width: calc(84 * var(--u));
-  height: calc(189 * var(--u));
+  height: calc(110 * var(--u));
   display: block;
 }
 
@@ -787,7 +787,7 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .title-group--editorial .section-title {
   width: auto;
-  font-size: calc(33 * var(--u));
+  font-size: calc(32 * var(--u));
   line-height: 1.04;
   letter-spacing: -0.04em;
   text-align: left;
@@ -806,11 +806,11 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .editorial-stat-value {
   font-family: "Geist", sans-serif;
-  font-size: calc(33 * var(--u));
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  color: #0A0F23;
+  font-size: calc(42 * var(--u));
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: #0f55d8;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   display: inline-flex;
@@ -819,20 +819,20 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .editorial-stat-currency {
   font-family: "Geist", sans-serif;
-  font-size: calc(20 * var(--u));
-  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
   line-height: 1;
-  margin-right: calc(1 * var(--u));
-  color: rgba(10, 15, 35, 0.50);
+  margin-right: calc(1.5 * var(--u));
+  color: rgba(15, 85, 216, 0.75);
 }
 
 .editorial-stat-unit {
   font-family: "Geist", sans-serif;
-  font-size: calc(20 * var(--u));
-  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
   line-height: 1;
   margin-left: calc(2 * var(--u));
-  color: rgba(10, 15, 35, 0.50);
+  color: rgba(15, 85, 216, 0.75);
 }
 
 .editorial-stat-caption {

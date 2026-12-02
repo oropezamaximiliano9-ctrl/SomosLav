@@ -14,7 +14,7 @@ const WavyArrowConnector: React.FC<{
   headRef: React.RefObject<SVGPathElement | null>;
 }> = ({ lineRef, headRef }) => (
   <div className="card-connector" aria-hidden="true">
-    <svg width="84" height="189" viewBox="0 0 84 189" fill="none">
+    <svg width="84" height="110" viewBox="0 0 84 110" fill="none">
       <path
         ref={lineRef}
         stroke="#0A0F23"
@@ -61,17 +61,17 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       return t * t * (3 - 2 * t);
     };
 
-    const tipY = 174;
+    const tipY = 98;
     const headD =
       'M 30.5 ' + (tipY - 12.5).toFixed(2) + ' L 42 ' + tipY.toFixed(2) + ' L 53.5 ' + (tipY - 12.5).toFixed(2);
 
     const drawFrame = () => {
       let d = '';
-      for (let i = 0; i <= 90; i++) {
-        const u = i / 90;
-        const y = 12 + u * 158;
-        const env = smoothstep(0, 0.06, u) * (1 - smoothstep(0.88, 1, u));
-        const x = 42 + 4 * env * Math.sin(u * 4.4 * Math.PI * 2 - phase * 3.2);
+      for (let i = 0; i <= 64; i++) {
+        const u = i / 64;
+        const y = 10 + u * 84;
+        const env = smoothstep(0, 0.08, u) * (1 - smoothstep(0.84, 1, u));
+        const x = 42 + 4 * env * Math.sin(u * 2.4 * Math.PI * 2 - phase * 3.2);
         d += (i === 0 ? 'M ' : ' L ') + x.toFixed(2) + ' ' + y.toFixed(2);
       }
       for (const arrow of arrows) {
@@ -129,42 +129,19 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       <section className="section-colecciones">
         {/* Título editorial introductorio antes de las tarjetas */}
         <div className="section-intro">
-          <p className="section-intro-kicker">Olvídate de tender y doblar</p>
           <h2 className="section-intro-title">
-            Te la entregamos
-            <br />
-            lista para guardar
+            Limpio y doblado
           </h2>
         </div>
 
         {/* Flecha ondulada animada que conecta el título con la tarjeta Sin pagar de más */}
         <WavyArrowConnector lineRef={introLineRef} headRef={introHeadRef} />
 
-        {/* Tarjeta 1: Precio único */}
+        {/* Tarjeta 1: Entrega */}
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
             <h2 className="section-title">
-              <span className="word-blue">Sin sorpresas</span>
-              <br />
-              en el precio
-            </h2>
-            <div className="editorial-stat" aria-label="95 pesos por carga">
-              <span className="editorial-stat-value">
-                <span className="editorial-stat-currency">$</span>95
-              </span>
-              <span className="editorial-stat-caption">por carga</span>
-            </div>
-          </div>
-          <p className="subtitle-desc">
-            Desde antes ya sabes cuánto vas a pagar. Si cabe en el cesto, cuesta lo mismo.
-          </p>
-        </article>
-
-        {/* Tarjeta 2: Entrega */}
-        <article className="title-group title-group--editorial">
-          <div className="editorial-header">
-            <h2 className="section-title">
-              <span className="word-blue">Sin salir</span>
+              Sin salir
               <br />
               de casa
             </h2>
@@ -176,6 +153,26 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
             </div>
           </div>
           <p className="subtitle-desc">Agendas desde tu celular, con recolección y entrega a domicilio gratis.</p>
+        </article>
+
+        {/* Tarjeta 2: Precio único */}
+        <article className="title-group title-group--editorial">
+          <div className="editorial-header">
+            <h2 className="section-title">
+              Sin pagar
+              <br />
+              de más
+            </h2>
+            <div className="editorial-stat" aria-label="95 pesos por carga">
+              <span className="editorial-stat-value">
+                <span className="editorial-stat-currency">$</span>95
+              </span>
+              <span className="editorial-stat-caption">por carga</span>
+            </div>
+          </div>
+          <p className="subtitle-desc">
+            El peso no importa. Si cabe en el cesto, pagas el mismo precio.
+          </p>
         </article>
       </section>
     </div>
