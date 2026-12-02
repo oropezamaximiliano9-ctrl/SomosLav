@@ -325,10 +325,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       <div className="hero-spacer" />
 
-      {/* Etiqueta flotante de capacidad anclada proporcionalmente */}
-      <div className="hero-badge">
-        <span className="hero-badge-main">Cabe toda tu ropa</span>
-        <span className="hero-badge-sub">de la semana</span>
+      {/* Etiqueta flotante de capacidad anclada matemáticamente a la esquina del cesto */}
+      <div className="hero-badge-stage" aria-hidden="false">
+        <div className="hero-badge">
+          <span className="hero-badge-main">Cabe toda tu ropa</span>
+          <span className="hero-badge-sub">de la semana</span>
+        </div>
       </div>
 
       {/* Cápsula inferior con selector de fechas */}

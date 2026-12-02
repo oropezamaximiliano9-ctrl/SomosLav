@@ -407,35 +407,61 @@ body.sheet-scroll-locked #app-scroll-container {
   width: 100%;
 }
 
-/* Badge anclado sobre el espacio limpio de la pared, apuntando a la esquina superior izquierda del cesto */
+/* Escenario 1:1 sobre el hero para anclar la etiqueta exacto a la geometría cover (768x1376) de la foto */
+.hero-badge-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  container-type: size;
+  /* Esquina superior izquierda del cesto en la foto 768x1376 (x=234px, y desde abajo=640px) */
+  --hero-img-h: max(100cqh, 179.1667cqw);
+  --hero-img-w: max(100cqw, 55.814cqh);
+  --cesto-anchor-x: calc(50% - 0.195 * var(--hero-img-w));
+  --cesto-anchor-y: calc(0.465 * var(--hero-img-h));
+}
+
+/* Etiqueta flotante con el fondo oscuro translúcido original, esquina en punta y acento azul */
 .hero-badge {
   position: absolute;
-  top: auto;
-  bottom: min(calc(55.5% - 10 * var(--u)), calc(100% - 330 * var(--u)));
-  left: calc(50% - 160 * var(--u));
-  z-index: 20;
+  bottom: calc(var(--cesto-anchor-y) + 8 * var(--u));
+  left: max(calc(16 * var(--u)), calc(50% - 160 * var(--u)));
   background: rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: white;
-  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  color: #ffffff;
+  padding: calc(7 * var(--u)) calc(12 * var(--u));
   border-radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 calc(12 * var(--u));
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-right-color: rgba(255, 255, 255, 0.45);
   border-bottom-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 calc(10 * var(--u)) calc(15 * var(--u)) calc(-3 * var(--u)) rgba(0, 0, 0, 0.1),
-              0 calc(4 * var(--u)) calc(6 * var(--u)) calc(-4 * var(--u)) rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 calc(10 * var(--u)) calc(15 * var(--u)) calc(-3 * var(--u)) rgba(0, 0, 0, 0.1),
+    0 calc(4 * var(--u)) calc(6 * var(--u)) calc(-4 * var(--u)) rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  line-height: 1.2;
+  gap: calc(1 * var(--u));
   font-family: "Geist", sans-serif;
   white-space: nowrap;
 }
 
-.hero-badge-main { font-size: calc(14 * var(--u)); font-weight: 400; }
-.hero-badge-sub  { font-size: calc(14 * var(--u)); font-weight: 700; }
+.hero-badge-main {
+  font-size: calc(13 * var(--u));
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-badge-sub {
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
 
 /* ==========================================================================
    SELECTOR DE FECHAS — RELIEVE TÁCTIL (ESCALADO PROPORCIONAL --u)

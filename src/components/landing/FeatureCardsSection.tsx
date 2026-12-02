@@ -171,7 +171,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
             </div>
           </div>
           <p className="subtitle-desc">
-            El peso no importa. Si cabe en el cesto, pagas el mismo precio.
+            El peso no importa. Si cabe en el cesto, el precio es el mismo.
           </p>
         </article>
       </section>
