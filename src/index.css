@@ -424,7 +424,7 @@ body.sheet-scroll-locked #app-scroll-container {
 /* Etiqueta flotante con el fondo oscuro translúcido original, esquina en punta y acento azul */
 .hero-badge {
   position: absolute;
-  bottom: calc(var(--cesto-anchor-y) + 8 * var(--u));
+  bottom: calc(var(--cesto-anchor-y) + 13 * var(--u));
   left: max(calc(16 * var(--u)), calc(50% - 160 * var(--u)));
   background: rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(12px);
@@ -449,17 +449,17 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .hero-badge-main {
   font-size: calc(13 * var(--u));
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
 }
 
 .hero-badge-sub {
-  font-size: calc(15 * var(--u));
+  font-size: calc(13 * var(--u));
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: #ffffff;
 }
 
