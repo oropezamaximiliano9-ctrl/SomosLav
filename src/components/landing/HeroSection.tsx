@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import heroCestoYute from '../../assets/images/hero_cesto_sin_brazo_v2.jpg';
+import heroCestoYute from '../../assets/images/hero_cesto_yute.webp';
 import { DatePickerBottomSheet } from './DatePickerBottomSheet';
 
 const DATE_CONFIG = {
@@ -328,8 +328,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Etiqueta flotante de capacidad anclada matemáticamente a la esquina del cesto */}
       <div className="hero-badge-stage" aria-hidden="false">
         <div className="hero-badge">
-          <span className="hero-badge-main">Cabe toda tu ropa</span>
-          <span className="hero-badge-sub">de la semana</span>
+          <span className="hero-badge-main">Cabe toda tu</span>
+          <span className="hero-badge-sub">ropa de la semana</span>
         </div>
       </div>
 
@@ -418,7 +418,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
           <p className="date-subtitle">
-            <span className="highlight">¿Sin ropa sucia?</span> Pídelo gratis y llénalo después.
+            <span className="highlight">¿Sin ropa sucia?</span> Pídelo ahora y llénalo después.
           </p>
         </div>
       </div>

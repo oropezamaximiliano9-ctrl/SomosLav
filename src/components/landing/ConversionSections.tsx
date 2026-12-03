@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 interface ConversionSectionsProps {
-  onRequestBasket: () => void;
+  onRequestBasket?: () => void;
   onScrollToTop: () => void;
 }
 
@@ -46,7 +46,6 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const ConversionSections: React.FC<ConversionSectionsProps> = ({
-  onRequestBasket,
   onScrollToTop,
 }) => {
   const [openFaqId, setOpenFaqId] = useState<string | null>('pago');
@@ -60,9 +59,8 @@ export const ConversionSections: React.FC<ConversionSectionsProps> = ({
       {/* 1. Preguntas frecuentes — Acordeón limpio con divisores finos */}
       <section className="conv-section" aria-labelledby="faq-heading">
         <div className="conv-inner">
-          <p className="conv-kicker">Dudas comunes</p>
           <h2 id="faq-heading" className="conv-heading">
-            Preguntas <span className="word-blue">frecuentes</span>
+            Preguntas frecuentes
           </h2>
 
           <div className="faq-list">
@@ -95,33 +93,7 @@ export const ConversionSections: React.FC<ConversionSectionsProps> = ({
         </div>
       </section>
 
-      {/* 3. Cierre de conversión — Una sola acción clara */}
-      <section className="conv-cta-section" aria-labelledby="final-cta-heading">
-        <div className="conv-cta-card">
-          <p className="conv-cta-meta">Coatzacoalcos · Domicilio gratis · 24 h</p>
-          <h2 id="final-cta-heading" className="conv-cta-title">
-            Tu semana sin lavar <span className="word-blue">empieza hoy</span>
-          </h2>
-          <p className="conv-cta-desc">
-            Recibe tu cesto sin costo en casa y paga $95 únicamente cuando lo mandes a lavar.
-          </p>
-
-          <button
-            type="button"
-            onClick={onRequestBasket}
-            className="conv-cta-button"
-          >
-            <span>Pedir mi cesto gratis</span>
-            <ArrowRight className="conv-cta-arrow" aria-hidden="true" />
-          </button>
-
-          <p className="conv-cta-reassurance">
-            Sin pagos por adelantado · Sin plazos forzados
-          </p>
-        </div>
-      </section>
-
-      {/* 4. Footer editorial discreto */}
+      {/* 2. Footer editorial discreto */}
       <footer className="landing-footer">
         <div className="landing-footer-inner">
           <div className="landing-footer-brand">
