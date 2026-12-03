@@ -431,7 +431,7 @@ body.sheet-scroll-locked #app-scroll-container {
   font-family: "Geist", sans-serif;
   white-space: nowrap;
   transform-origin: bottom right;
-  animation: hero-badge-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+  animation: hero-badge-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) 2s both;
 }
 
 @keyframes hero-badge-pop {
