@@ -152,7 +152,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
               <span className="editorial-stat-caption">de envío</span>
             </div>
           </div>
-          <p className="subtitle-desc">Agendas desde tu celular, con recolección y entrega a domicilio gratis.</p>
+          <p className="subtitle-desc">Pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
         </article>
 
         {/* Tarjeta 2: Precio único */}
