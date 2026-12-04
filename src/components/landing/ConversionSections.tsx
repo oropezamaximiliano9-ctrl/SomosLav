@@ -1,5 +1,4 @@
 import React from 'react';
-import { Phone } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '529212393938';
 const WHATSAPP_PREFILL = 'Hola, me interesa el servicio de lavandería';
@@ -72,7 +71,6 @@ export const ConversionSections: React.FC = () => {
             <span>Escríbenos</span>
           </a>
           <a href={PHONE_TEL_URL} className="wa-help-call-link">
-            <Phone className="wa-help-call-icon" aria-hidden="true" />
             <span>
               O llámanos al <span className="wa-help-call-num">{FORMATTED_PHONE}</span>
             </span>
