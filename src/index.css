@@ -818,7 +818,7 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .editorial-stat-value {
   font-family: "Geist", sans-serif;
-  font-size: calc(42 * var(--u));
+  font-size: calc(41 * var(--u));
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.045em;
