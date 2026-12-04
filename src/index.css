@@ -940,7 +940,7 @@ body.sheet-scroll-locked #app-scroll-container {
 }
 
 .wa-help-call-link {
-  margin-top: calc(12 * var(--u));
+  margin-top: calc(18 * var(--u));
   display: inline-flex;
   align-items: center;
   justify-content: center;

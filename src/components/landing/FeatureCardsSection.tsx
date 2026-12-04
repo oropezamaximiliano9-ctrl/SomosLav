@@ -171,7 +171,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
             </div>
           </div>
           <p className="subtitle-desc">
-            No cobramos por kilo. Si cabe en el cesto, cuesta lo mismo. Secado y doblado incluidos.
+            No cobramos por kilo. Si cabe en el cesto, cuesta lo mismo.
           </p>
         </article>
       </section>
