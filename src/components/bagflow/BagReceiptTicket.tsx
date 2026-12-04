@@ -254,7 +254,7 @@ export function BagReceiptTicket({
           <button
             type="button"
             onClick={onBackToDelivery}
-            className="w-full py-3.5 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-xs border border-amber-200 select-none cursor-pointer"
+            className="w-full py-3.5 bg-amber-50 text-amber-800 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-xs border border-amber-200 select-none cursor-pointer"
           >
             <span>🚚 Volver a Entrega </span>
           </button>
@@ -285,7 +285,7 @@ export function BagReceiptTicket({
           type="button"
           onClick={handleSendTicketImage}
           disabled={isGeneratingImage}
-          className="w-full p-4.5 bg-emerald-500 hover:bg-emerald-600 disabled:bg-emerald-400 transition-all text-white rounded-2xl font-black flex items-center justify-center gap-2.5 text-base border-b-4 border-emerald-700 hover:border-emerald-800 select-none cursor-pointer"
+          className="w-full p-4.5 bg-emerald-500 disabled:bg-emerald-400 transition-all text-white rounded-2xl font-black flex items-center justify-center gap-2.5 text-base border-b-4 border-emerald-700 select-none cursor-pointer"
         >
           {isGeneratingImage ? (
             <>
@@ -313,7 +313,7 @@ export function BagReceiptTicket({
               console.error(e);
             }
           }}
-          className="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all text-xs border border-gray-200 select-none cursor-pointer"
+          className="w-full py-3.5 bg-slate-100 text-slate-800 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all text-xs border border-gray-200 select-none cursor-pointer"
         >
           <span>💾 Descargar Imagen en Galería</span>
         </button>
@@ -321,7 +321,7 @@ export function BagReceiptTicket({
         <button
           type="button"
           onClick={onNavigateScanner}
-          className="p-3.5 rounded-xl font-bold w-full border border-gray-200 hover:bg-gray-200 transition-colors text-xs text-slate-700 mt-2 select-none"
+          className="p-3.5 rounded-xl font-bold w-full border border-gray-200 transition-colors text-xs text-slate-700 mt-2 select-none"
         >
           Continuar al Escáner
         </button>

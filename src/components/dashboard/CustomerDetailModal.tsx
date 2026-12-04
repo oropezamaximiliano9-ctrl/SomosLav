@@ -33,7 +33,7 @@ export function CustomerDetailModal({
       <div className="flex items-center gap-3">
         <button
           onClick={onBack}
-          className="p-2 hover:bg-gray-100 rounded-lg transition-colors border border-transparent hover:border-gray-200 cursor-pointer"
+          className="p-2 rounded-lg transition-colors border border-transparent cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
@@ -57,7 +57,7 @@ export function CustomerDetailModal({
               </h4>
               <button
                 onClick={() => setEditingCustomer(selectedCustomer)}
-                className="text-xs font-bold text-[#0f55d8] hover:text-blue-800 flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-xs font-bold text-[#0f55d8] flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <Edit2 className="w-3 h-3" />
                 Editar Datos
@@ -144,7 +144,7 @@ export function CustomerDetailModal({
               {customerOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="group p-4 border bg-slate-50/50 hover:bg-slate-50/90 hover:border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-xl cursor-pointer"
+                  className="group p-4 border bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-xl cursor-pointer"
                   onClick={() => onSelectOrder(o)}
                 >
                   <div className="space-y-2">
@@ -195,11 +195,11 @@ export function CustomerDetailModal({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0 select-none">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-white border border-slate-200 px-2.5 py-1 rounded-md transition-colors group-hover:bg-slate-100/60 group-hover:text-slate-700 font-mono">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-white border border-slate-200 px-2.5 py-1 rounded-md transition-colors font-mono">
                         DESGLOSE
                       </span>
-                      <div className="p-1.5 rounded-full border border-slate-200 bg-white text-slate-400 transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900">
-                        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <div className="p-1.5 rounded-full border border-slate-200 bg-white text-slate-400 transition-all duration-200">
+                        <ChevronRight className="w-3.5 h-3.5 transition-transform" />
                       </div>
                     </div>
                   </div>
@@ -286,14 +286,14 @@ export function CustomerDetailModal({
                 <button
                   type="button"
                   onClick={() => setEditingCustomer(null)}
-                  className="flex-1 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold cursor-pointer"
+                  className="flex-1 py-2 rounded-xl text-slate-600 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingCustomer}
-                  className="flex-1 py-2 rounded-xl bg-[#0f55d8] text-white hover:bg-[#0d4bc0] text-xs font-bold font-mono transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2 rounded-xl bg-[#0f55d8] text-white text-xs font-bold font-mono transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   {savingCustomer && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   Guardar Perfil

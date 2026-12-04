@@ -65,14 +65,13 @@ export function BagConfirmReceptionView({
 
                 <div className="grid grid-cols-2 gap-3 mt-1">
                   <motion.button
-                    whileHover={{ y: -1, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={() => setPrefTime("Mañana (8:00 AM – 10:00 AM)")}
                     className={`relative py-3 px-3 rounded-xl border text-center transition-all duration-300 focus:outline-none flex flex-col items-center justify-center min-h-[4rem] cursor-pointer ${
                       prefTime === "Mañana (8:00 AM – 10:00 AM)"
                         ? "bg-blue-50/70 border-[#0f55d8] border-2"
-                        : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
+                        : "bg-white border-slate-200"
                     }`}
                   >
                     <span
@@ -90,14 +89,13 @@ export function BagConfirmReceptionView({
                   </motion.button>
 
                   <motion.button
-                    whileHover={{ y: -1, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={() => setPrefTime("Noche (8:00 PM – 10:00 PM)")}
                     className={`relative py-3 px-3 rounded-xl border text-center transition-all duration-300 focus:outline-none flex flex-col items-center justify-center min-h-[4rem] cursor-pointer ${
                       prefTime === "Noche (8:00 PM – 10:00 PM)"
                         ? "bg-blue-50/70 border-[#0f55d8] border-2"
-                        : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
+                        : "bg-white border-slate-200"
                     }`}
                   >
                     <span
@@ -127,7 +125,7 @@ export function BagConfirmReceptionView({
 
             <div className="grid grid-cols-1 gap-3">
               {isEligibleForDelivery && (
-                <div className="flex items-center justify-between p-3.5 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-xl transition-all duration-200">
+                <div className="flex items-center justify-between p-3.5 bg-slate-50/50 border border-slate-100 rounded-xl transition-all duration-200">
                   <div className="space-y-0.5 text-left min-w-0">
                     <span className="text-[8px] uppercase tracking-wider font-extrabold text-slate-400 block">
                       Horario Preferido
@@ -159,7 +157,7 @@ export function BagConfirmReceptionView({
                           : "Mañana (8:00 AM – 10:00 AM)"
                       );
                     }}
-                    className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white rounded-lg font-bold text-[9px] sm:text-[10px] transition-all cursor-pointer uppercase border border-slate-200/60 hover:border-slate-900 shrink-0"
+                    className="px-2.5 py-1.5 bg-slate-100 text-slate-900 rounded-lg font-bold text-[9px] sm:text-[10px] transition-all cursor-pointer uppercase border border-slate-200/60 shrink-0"
                   >
                     Cambiar
                   </button>
@@ -186,7 +184,7 @@ export function BagConfirmReceptionView({
         <button
           onClick={() => onReceiveBag("24 horas", isEligibleForDelivery ? prefTime : "")}
           disabled={receiving}
-          className="w-full bg-[#0f55d8] text-white p-5 rounded-2xl font-bold flex items-center justify-center hover:-translate-y-1 transition-all disabled:opacity-50 text-lg cursor-pointer select-none"
+          className="w-full bg-[#0f55d8] text-white p-5 rounded-2xl font-bold flex items-center justify-center transition-all disabled:opacity-50 text-lg cursor-pointer select-none"
         >
           {receiving ? (
             <Loader2 className="w-5 h-5 animate-spin" />

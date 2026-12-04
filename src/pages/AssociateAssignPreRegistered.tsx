@@ -204,7 +204,7 @@ export default function AssociateAssignPreRegistered() {
               <button
                  type="submit"
                  disabled={loading || !phoneSearch}
-                 className="w-full p-4 mt-6 rounded-2xl bg-[#0f55d8] text-white font-bold text-lg hover:bg-[#0d4bc0] transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center"
+                 className="w-full p-4 mt-6 rounded-2xl bg-[#0f55d8] text-white font-bold text-lg transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center"
                >
                  {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "Buscar"}
                </button>
@@ -232,14 +232,13 @@ export default function AssociateAssignPreRegistered() {
                    <div className="grid grid-cols-2 gap-2.5">
                      {/* Mañana Card */}
                      <motion.button
-                       whileHover={{ y: -1, scale: 1.01 }}
                        whileTap={{ scale: 0.98 }}
                        type="button"
                        onClick={() => setPrefTime("Mañana (8:00 AM – 10:00 AM)")}
                        className={`relative py-2.5 px-3 rounded-xl border text-center transition-all duration-200 focus:outline-none flex flex-col items-center justify-center cursor-pointer ${
                          prefTime === "Mañana (8:00 AM – 10:00 AM)"
                            ? "bg-blue-50/80 border-[#0f55d8] border-2 shadow-2xs"
-                           : "bg-white border-slate-200 hover:border-slate-300"
+                           : "bg-white border-slate-200"
                        }`}
                      >
                        <span className={`font-black text-sm tracking-tight block ${prefTime === "Mañana (8:00 AM – 10:00 AM)" ? "text-[#0f55d8]" : "text-slate-800"}`}>
@@ -252,14 +251,13 @@ export default function AssociateAssignPreRegistered() {
 
                      {/* Noche Card */}
                      <motion.button
-                       whileHover={{ y: -1, scale: 1.01 }}
                        whileTap={{ scale: 0.98 }}
                        type="button"
                        onClick={() => setPrefTime("Noche (8:00 PM – 10:00 PM)")}
                        className={`relative py-2.5 px-3 rounded-xl border text-center transition-all duration-200 focus:outline-none flex flex-col items-center justify-center cursor-pointer ${
                          prefTime === "Noche (8:00 PM – 10:00 PM)"
                            ? "bg-blue-50/80 border-[#0f55d8] border-2 shadow-2xs"
-                           : "bg-white border-slate-200 hover:border-slate-300"
+                           : "bg-white border-slate-200"
                        }`}
                      >
                        <span className={`font-black text-sm tracking-tight block ${prefTime === "Noche (8:00 PM – 10:00 PM)" ? "text-[#0f55d8]" : "text-slate-800"}`}>
@@ -282,7 +280,7 @@ export default function AssociateAssignPreRegistered() {
                         setScanning(true);
                       }
                     }}
-                    className="w-full bg-[#0f55d8] text-white py-4 px-5 rounded-2xl font-bold flex flex-col items-center justify-center hover:bg-[#0c4ab9] transition-all text-base cursor-pointer select-none outline-none shadow-sm"
+                    className="w-full bg-[#0f55d8] text-white py-4 px-5 rounded-2xl font-bold flex flex-col items-center justify-center transition-all text-base cursor-pointer select-none outline-none shadow-sm"
                   >
                     {prefilledBagId ? (
                       <div className="flex flex-col items-center gap-0.5">
@@ -296,7 +294,7 @@ export default function AssociateAssignPreRegistered() {
                   {prefilledBagId && (
                     <button
                       onClick={() => setScanning(true)}
-                      className="w-full py-3 rounded-xl border border-dashed border-gray-300 text-gray-500 font-bold text-xs hover:bg-gray-50 hover:text-gray-700 transition-all outline-none flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 rounded-xl border border-dashed border-gray-300 text-gray-500 font-bold text-xs transition-all outline-none flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Camera className="w-3.5 h-3.5" />
                       <span>Escanear otro cesto</span>

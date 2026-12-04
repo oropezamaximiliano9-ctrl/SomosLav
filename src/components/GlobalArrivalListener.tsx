@@ -87,14 +87,14 @@ export default function GlobalArrivalListener() {
                 navigate(`/cesto/${activeAlert.bagId}`);
                 setActiveAlert(null);
               }}
-              className="px-3 py-1.5 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white text-[11px] font-bold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+              className="px-3 py-1.5 bg-[#0f55d8] text-white text-[11px] font-bold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span>Ver y Recibir Cesto</span>
               <ChevronRight className="w-3 h-3" />
             </button>
             <button
               onClick={() => setActiveAlert(null)}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+              className="p-1.5 text-slate-400 rounded-lg transition-colors cursor-pointer"
               title="Cerrar"
             >
               <X className="w-4 h-4" />

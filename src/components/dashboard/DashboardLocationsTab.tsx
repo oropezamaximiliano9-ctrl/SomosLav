@@ -37,7 +37,7 @@ export function DashboardLocationsTab({
         <div className="flex items-center gap-3 mb-2">
           <button
             onClick={() => setSelectedLocation(null)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors border border-transparent hover:border-gray-200"
+            className="p-2 rounded-lg transition-colors border border-transparent"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
           </button>
@@ -77,10 +77,10 @@ export function DashboardLocationsTab({
                           disabled={updatingOrderId === o.id}
                           className={`text-[10px] font-bold border px-1.5 py-0.5 pr-5.5 rounded tracking-wide capitalize cursor-pointer appearance-none outline-none transition-all ${
                             o.status === "completed"
-                              ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20 hover:bg-emerald-100/50"
+                              ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20"
                               : o.status === "processing"
-                              ? "bg-sky-50 text-sky-700 border-sky-100 hover:bg-sky-100/50"
-                              : "bg-amber-50 text-amber-700 border-amber-100 hover:bg-amber-100/50"
+                              ? "bg-sky-50 text-sky-700 border-sky-100"
+                              : "bg-amber-50 text-amber-700 border-amber-100"
                           }`}
                         >
                           <option value="pending">⏳ Pendiente</option>
@@ -142,7 +142,7 @@ export function DashboardLocationsTab({
             setEditingLoc({ name: "", address: "", isActive: true });
             setShowLocModal(true);
           }}
-          className="px-3 py-2 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm flex items-center gap-2 hover:bg-blue-100 transition-colors border border-blue-200"
+          className="px-3 py-2 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm flex items-center gap-2 transition-colors border border-blue-200"
         >
           <Plus className="w-4 h-4" />
           <span className="inline">Nuevo Punto</span>
@@ -153,7 +153,7 @@ export function DashboardLocationsTab({
         {locations.map((loc) => (
           <div
             key={loc.id}
-            className="bg-white border text-left border-gray-100 rounded-none p-4 flex items-center justify-between cursor-pointer hover:border-blue-200 transition-all group"
+            className="bg-white border text-left border-gray-100 rounded-none p-4 flex items-center justify-between cursor-pointer transition-all group"
             onClick={() => setSelectedLocation(loc)}
           >
             <div>
@@ -170,11 +170,11 @@ export function DashboardLocationsTab({
                   setEditingLoc(loc);
                   setShowLocModal(true);
                 }}
-                className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                className="p-2 text-gray-400 rounded-lg transition-colors"
               >
                 <Edit2 className="w-4 h-4" />
               </button>
-              <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-blue-500 transition-colors ml-2" />
+              <ChevronRight className="w-5 h-5 text-gray-300 transition-colors ml-2" />
             </div>
           </div>
         ))}

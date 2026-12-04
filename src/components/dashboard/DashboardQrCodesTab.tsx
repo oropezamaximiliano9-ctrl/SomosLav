@@ -31,7 +31,7 @@ export function DashboardQrCodesTab({
         <button
           onClick={onCreateBag}
           disabled={creatingBag}
-          className="px-3 py-2 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm flex items-center gap-2 hover:bg-blue-100 transition-colors border border-blue-200 disabled:opacity-50 flex-shrink-0 ml-4"
+          className="px-3 py-2 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm flex items-center gap-2 transition-colors border border-blue-200 disabled:opacity-50 flex-shrink-0 ml-4"
         >
           {creatingBag ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
           <span className="inline">Nuevo Cesto</span>
@@ -52,7 +52,7 @@ export function DashboardQrCodesTab({
                 <div
                   key={bag.id}
                   onClick={() => onSelectQRBag(bag)}
-                  className="flex flex-col items-center justify-center p-4 border border-gray-100 rounded-none bg-gray-50 cursor-pointer hover:border-blue-200"
+                  className="flex flex-col items-center justify-center p-4 border border-gray-100 rounded-none bg-gray-50 cursor-pointer"
                 >
                   <div className="p-2 bg-white rounded-none mb-2 pointer-events-none">
                     <QRCodeSVG value={qrUrl} size={80} />
@@ -82,7 +82,7 @@ export function DashboardQrCodesTab({
                 <div
                   key={bag.id}
                   onClick={() => onSelectQRBag(bag)}
-                  className="flex flex-col items-center justify-center p-4 border border-blue-50 rounded-none bg-blue-50/30 cursor-pointer hover:border-blue-200"
+                  className="flex flex-col items-center justify-center p-4 border border-blue-50 rounded-none bg-blue-50/30 cursor-pointer"
                 >
                   <div className="p-2 bg-white rounded-none mb-2 pointer-events-none">
                     <QRCodeSVG value={qrUrl} size={80} />

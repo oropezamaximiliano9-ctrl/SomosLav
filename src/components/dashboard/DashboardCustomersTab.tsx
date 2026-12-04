@@ -59,10 +59,10 @@ export function DashboardCustomersTab({
             <div
               key={cust.id}
               onClick={() => onSelectCustomer(cust)}
-              className="group p-4 bg-white hover:bg-slate-50/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-xl border border-slate-100 cursor-pointer text-left"
+              className="group p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-xl border border-slate-100 cursor-pointer text-left"
             >
               <div className="flex items-center gap-3.5 text-left w-full sm:flex-1 min-w-0">
-                <div className="w-10 h-10 shrink-0 rounded-full bg-slate-50 border flex items-center justify-center font-bold text-slate-600 text-xs tracking-wider select-none transition-colors group-hover:bg-white group-hover:border-slate-200">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-slate-50 border flex items-center justify-center font-bold text-slate-600 text-xs tracking-wider select-none transition-colors">
                   {cust.name ? cust.name.substring(0, 2).toUpperCase() : "CL"}
                 </div>
                 <div className="space-y-1 text-left min-w-0 flex-1">
@@ -89,11 +89,11 @@ export function DashboardCustomersTab({
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 select-none pt-2 sm:pt-0 border-t sm:border-0 border-slate-100/50 w-full sm:w-auto justify-end">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-1 rounded-md transition-colors group-hover:bg-slate-100/60 group-hover:text-slate-700 font-mono">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-1 rounded-md transition-colors font-mono">
                   HISTORIAL
                 </span>
-                <div className="p-1.5 rounded-full border border-slate-100 bg-slate-50 text-slate-400 transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900">
-                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                <div className="p-1.5 rounded-full border border-slate-100 bg-slate-50 text-slate-400 transition-all duration-200">
+                  <ChevronRight className="w-3.5 h-3.5 transition-transform" />
                 </div>
               </div>
             </div>

@@ -289,7 +289,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 setRole('customer');
                 navigate('/');
               }}
-              className="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/30 uppercase tracking-wider text-white transition-all duration-200 absolute left-4 cursor-pointer"
+              className="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md uppercase tracking-wider text-white transition-all duration-200 absolute left-4 cursor-pointer"
             >
               Salir
             </button>

@@ -92,7 +92,7 @@ export default function LoginPage() {
               className={`flex-1 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 border-2 transition-all ${
                 selectedRole === 'associate' 
                   ? 'border-blue-600 bg-blue-50 text-blue-700' 
-                  : 'border-gray-100 bg-white text-gray-400 hover:border-gray-200 hover:bg-gray-50'
+                  : 'border-gray-100 bg-white text-gray-400'
               }`}
             >
               <UserCircle className="w-6 h-6" />
@@ -104,7 +104,7 @@ export default function LoginPage() {
               className={`flex-1 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 border-2 transition-all ${
                 selectedRole === 'admin' 
                   ? 'border-blue-600 bg-blue-50 text-blue-700' 
-                  : 'border-gray-100 bg-white text-gray-400 hover:border-gray-200 hover:bg-gray-50'
+                  : 'border-gray-100 bg-white text-gray-400'
               }`}
             >
               <Briefcase className="w-6 h-6" />
@@ -150,7 +150,7 @@ export default function LoginPage() {
           <button 
             type="submit" 
             disabled={!password || !email || isLoading}
-            className="w-full bg-black text-white p-4 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-gray-900 transition-all disabled:opacity-50"
+            className="w-full bg-black text-white p-4 rounded-full font-medium flex items-center justify-center gap-2 transition-all disabled:opacity-50"
           >
             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
               <>

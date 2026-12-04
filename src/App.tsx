@@ -323,7 +323,7 @@ function AppContent() {
             {(role === 'associate' || role === 'admin') && (
               <button 
                 onClick={(e) => { e.stopPropagation(); setRole('customer'); navigate('/'); }}
-                className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 uppercase tracking-wider text-slate-600 transition-all duration-200 absolute left-4 cursor-pointer"
+                className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 uppercase tracking-wider text-slate-600 transition-all duration-200 absolute left-4 cursor-pointer"
               >
                 Salir
               </button>

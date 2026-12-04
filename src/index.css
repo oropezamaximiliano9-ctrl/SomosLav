@@ -75,9 +75,6 @@ html, body {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 9999px;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.4);
-  }
 }
 
 /* Background scroll lock while any bottom sheet is open */
@@ -430,29 +427,6 @@ body.sheet-scroll-locked #app-scroll-container {
   gap: calc(1 * var(--u));
   font-family: "Geist", sans-serif;
   white-space: nowrap;
-  transform-origin: bottom right;
-  animation: hero-badge-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) 2s both;
-}
-
-@keyframes hero-badge-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.84) translate(calc(4 * var(--u)), calc(6 * var(--u)));
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.035) translate(0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translate(0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-badge {
-    animation: none;
-  }
 }
 
 .hero-badge-main {
@@ -563,11 +537,6 @@ body.sheet-scroll-locked #app-scroll-container {
   transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
   -webkit-appearance: none;
   appearance: none;
-}
-
-.date-card:hover {
-  border-color: rgba(15, 85, 216, 0.6);
-  box-shadow: 0 calc(2 * var(--u)) 0 rgba(15, 85, 216, 0.25);
 }
 
 .date-card:active {
@@ -738,7 +707,7 @@ body.sheet-scroll-locked #app-scroll-container {
   font-size: calc(32 * var(--u));
   font-weight: 700;
   line-height: 1.09;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   color: #0A0F23;
   text-align: center;
   text-wrap: balance;
@@ -850,10 +819,10 @@ body.sheet-scroll-locked #app-scroll-container {
 .editorial-stat-value {
   font-family: "Geist", sans-serif;
   font-size: calc(42 * var(--u));
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.045em;
-  color: #0f55d8;
+  color: #0A0F23;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   display: inline-flex;
@@ -866,7 +835,7 @@ body.sheet-scroll-locked #app-scroll-container {
   font-weight: 600;
   line-height: 1;
   margin-right: calc(1.5 * var(--u));
-  color: rgba(15, 85, 216, 0.75);
+  color: rgba(10, 15, 35, 0.72);
 }
 
 .editorial-stat-unit {
@@ -1277,6 +1246,99 @@ body.sheet-scroll-locked #app-scroll-container {
   padding-right: calc(18 * var(--u));
 }
 
+/* Contacto directo por WhatsApp */
+.wa-help-section {
+  padding-top: calc(16 * var(--u));
+  padding-bottom: calc(20 * var(--u));
+}
+
+.wa-help-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: calc(28 * var(--u));
+}
+
+.wa-help-title {
+  font-family: "Inter", sans-serif;
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  color: rgba(10, 15, 35, 0.76);
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  max-width: calc(270 * var(--u));
+  text-wrap: balance;
+  margin: 0 0 calc(18 * var(--u));
+}
+
+.wa-help-sub {
+  font-family: "Geist", sans-serif;
+  font-size: calc(15 * var(--u));
+  font-weight: 400;
+  color: rgba(10, 15, 35, 0.64);
+  line-height: 1.4;
+  margin: 0 0 calc(18 * var(--u));
+}
+
+.wa-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(9 * var(--u));
+  padding: calc(13 * var(--u)) calc(22 * var(--u));
+  border-radius: 9999px;
+  background: #179c52;
+  color: #ffffff;
+  font-family: "Geist", sans-serif;
+  font-size: calc(15.5 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) calc(-6 * var(--u)) rgba(23, 156, 82, 0.45);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.wa-help-btn:active {
+  transform: scale(0.98);
+}
+
+.wa-help-icon {
+  width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+  flex-shrink: 0;
+}
+
+.wa-help-call-link {
+  margin-top: calc(12 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  font-family: "Geist", sans-serif;
+  font-size: calc(14 * var(--u));
+  font-weight: 400;
+  color: rgba(10, 15, 35, 0.64);
+  text-decoration: none;
+}
+
+.wa-help-call-icon {
+  width: calc(14.5 * var(--u));
+  height: calc(14.5 * var(--u));
+  color: rgba(10, 15, 35, 0.56);
+  flex-shrink: 0;
+}
+
+.wa-help-call-num {
+  font-weight: 600;
+  color: #0A0F23;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: calc(3 * var(--u));
+  text-decoration-color: rgba(10, 15, 35, 0.28);
+}
+
 /* Cierre de conversión final */
 .conv-cta-section {
   width: 100%;
@@ -1351,10 +1413,6 @@ body.sheet-scroll-locked #app-scroll-container {
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.conv-cta-button:hover {
-  background: #0c48b8;
 }
 
 .conv-cta-button:active {
@@ -1446,12 +1504,6 @@ body.sheet-scroll-locked #app-scroll-container {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: rgba(10, 15, 35, 0.25);
-  transition: color 160ms ease, text-decoration-color 160ms ease;
-}
-
-.landing-footer-top-link:hover {
-  color: #0f55d8;
-  text-decoration-color: #0f55d8;
 }
 
 .landing-footer-top-link:focus-visible {

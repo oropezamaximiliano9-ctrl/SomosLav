@@ -394,7 +394,7 @@ export default function BagFlow() {
               </p>
               <button
                 onClick={() => setRole("associate")}
-                className="w-full bg-[#0f55d8] text-white py-3 px-4 rounded-xl font-bold text-sm hover:-translate-y-0.5 transition-all outline-none"
+                className="w-full bg-[#0f55d8] text-white py-3 px-4 rounded-xl font-bold text-sm transition-all outline-none"
               >
                 Activar Panel Asociado
               </button>
@@ -422,7 +422,7 @@ export default function BagFlow() {
               state: { prefilledBagId: id },
             })
           }
-          className="w-full bg-[#0f55d8] text-white p-4 rounded-xl font-bold flex items-center justify-center mt-4 hover:-translate-y-1 transition-all"
+          className="w-full bg-[#0f55d8] text-white p-4 rounded-xl font-bold flex items-center justify-center mt-4 transition-all"
         >
           Asignar a Cliente
         </button>

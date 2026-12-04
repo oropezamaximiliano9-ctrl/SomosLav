@@ -79,14 +79,14 @@ export function QrBagModal({
           <div className="w-full space-y-2 mt-4">
             <button
               onClick={() => onExportPdf(selectedQRBag.id)}
-              className="w-full py-3 bg-[#0f55d8] text-white font-bold rounded-xl hover:bg-[#0d4bc0] transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+              className="w-full py-3 bg-[#0f55d8] text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Descargar Etiqueta PDF
             </button>
             <button
               onClick={onClose}
-              className="w-full py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 transition-colors text-sm cursor-pointer"
+              className="w-full py-3 bg-gray-100 text-gray-700 font-medium rounded-xl transition-colors text-sm cursor-pointer"
               autoFocus
             >
               Cerrar

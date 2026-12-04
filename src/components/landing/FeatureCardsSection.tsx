@@ -118,7 +118,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
                 setRole('customer');
                 navigate('/');
               }}
-              className="text-xs font-semibold px-3.5 py-0.5 rounded-full bg-slate-200/80 hover:bg-slate-200 uppercase tracking-wider text-slate-700 transition-all duration-200 cursor-pointer"
+              className="text-xs font-semibold px-3.5 py-0.5 rounded-full bg-slate-200/80 uppercase tracking-wider text-slate-700 transition-all duration-200 cursor-pointer"
             >
               Salir
             </button>
@@ -130,7 +130,9 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         {/* Título editorial introductorio antes de las tarjetas */}
         <div className="section-intro">
           <h2 className="section-intro-title">
-            Limpio y doblado
+            Tu ropa
+            <br />
+            siempre lista
           </h2>
         </div>
 
@@ -141,7 +143,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
             <h2 className="section-title">
-              Sin salir
+              <span className="word-blue">Sin salir</span>
               <br />
               de casa
             </h2>
@@ -152,26 +154,26 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
               <span className="editorial-stat-caption">de envío</span>
             </div>
           </div>
-          <p className="subtitle-desc">Pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
+          <p className="subtitle-desc">Lo pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
         </article>
 
         {/* Tarjeta 2: Precio único */}
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
             <h2 className="section-title">
-              Sin pagar
+              <span className="word-blue">Sin pagar</span>
               <br />
               de más
             </h2>
-            <div className="editorial-stat" aria-label="95 pesos por carga">
+            <div className="editorial-stat" aria-label="95 pesos por cesto">
               <span className="editorial-stat-value">
                 <span className="editorial-stat-currency">$</span>95
               </span>
-              <span className="editorial-stat-caption">por carga</span>
+              <span className="editorial-stat-caption">por cesto</span>
             </div>
           </div>
           <p className="subtitle-desc">
-            El peso no importa. Si cabe en el cesto, el precio es el mismo.
+            No te cobramos por kilo. Si cabe en el cesto, el precio es el mismo.
           </p>
         </article>
       </section>

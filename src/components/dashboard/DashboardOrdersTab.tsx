@@ -46,7 +46,7 @@ export function DashboardOrdersTab({
           <select
             value={orderFilter}
             onChange={(e) => setOrderFilter(e.target.value as any)}
-            className="appearance-none bg-white border border-gray-200 px-3 py-1.5 pr-8 rounded-lg text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer leading-none"
+            className="appearance-none bg-white border border-gray-200 px-3 py-1.5 pr-8 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer leading-none"
           >
             <option value="all">Todas ({countAll})</option>
             <option value="pending">Pendientes ({countPending})</option>
@@ -69,7 +69,7 @@ export function DashboardOrdersTab({
           {filteredOrders.map((o) => (
             <div
               key={o.id}
-              className="group p-4 bg-white hover:bg-slate-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-none border border-slate-100 text-left cursor-pointer"
+              className="group p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm transition-all rounded-none border border-slate-100 text-left cursor-pointer"
               onClick={(e) => {
                 if ((e.target as HTMLElement).tagName.toLowerCase() !== "select") {
                   setSelectedOrder(o);
@@ -90,10 +90,10 @@ export function DashboardOrdersTab({
                         disabled={updatingOrderId === o.id}
                         className={`text-xs font-medium px-2 py-0.5 pr-5.5 rounded-full border cursor-pointer appearance-none outline-none transition-all ${
                           o.status === "completed"
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/50"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : o.status === "processing"
-                            ? "bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100/50"
-                            : "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100/50"
+                            ? "bg-sky-50 text-sky-700 border-sky-200"
+                            : "bg-amber-50 text-amber-700 border-amber-200"
                         }`}
                       >
                         <option value="pending">● Pendiente</option>
@@ -141,11 +141,11 @@ export function DashboardOrdersTab({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 select-none">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-1 rounded-md transition-colors group-hover:bg-slate-100/60 group-hover:text-slate-700 font-mono">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-1 rounded-md transition-colors font-mono">
                     DESGLOSE
                   </span>
-                  <div className="p-1.5 rounded-full border border-slate-100 bg-slate-50 text-slate-400 transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900">
-                    <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <div className="p-1.5 rounded-full border border-slate-100 bg-slate-50 text-slate-400 transition-all duration-200">
+                    <ChevronRight className="w-3.5 h-3.5 transition-transform" />
                   </div>
                 </div>
               </div>

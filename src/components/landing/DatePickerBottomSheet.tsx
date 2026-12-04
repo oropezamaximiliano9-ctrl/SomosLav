@@ -126,7 +126,7 @@ export const DatePickerBottomSheet: React.FC<DatePickerBottomSheetProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Cerrar selector de fechas"
-          className="absolute right-4 top-4 p-1.5 text-slate-400 hover:bg-slate-50 transition-colors rounded-full cursor-pointer z-20"
+          className="absolute right-4 top-4 p-1.5 text-slate-400 transition-colors rounded-full cursor-pointer z-20"
         >
           <X className="w-4 h-4" />
         </button>
@@ -160,7 +160,7 @@ export const DatePickerBottomSheet: React.FC<DatePickerBottomSheetProps> = ({
                   className={`relative h-[54px] px-2 rounded-[13px] flex flex-col items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f55d8] active:translate-y-[1.5px] active:shadow-none ${
                     isSelected
                       ? 'bg-[#eff5ff] border-[1.5px] border-[#0f55d8] shadow-[0_2px_0_#0f55d8]'
-                      : 'bg-white border-[1.5px] border-slate-200/90 shadow-[0_2px_0_rgba(15,23,42,0.06)] hover:border-[#0f55d8]/50'
+                      : 'bg-white border-[1.5px] border-slate-200/90 shadow-[0_2px_0_rgba(15,23,42,0.06)]'
                   }`}
                 >
                   <span className="text-[11.5px] font-semibold leading-none mb-1 font-geist whitespace-nowrap text-slate-500">
@@ -179,7 +179,7 @@ export const DatePickerBottomSheet: React.FC<DatePickerBottomSheetProps> = ({
             type="button"
             onClick={handleConfirm}
             disabled={!selectedOption}
-            className="w-full py-2 mt-4 rounded-xl bg-[#0f55d8] hover:bg-[#0d4bc0] active:scale-[0.99] text-white font-extrabold text-base flex items-center justify-center gap-1.5 transition-all duration-150 cursor-pointer select-none disabled:opacity-50"
+            className="w-full py-2 mt-4 rounded-xl bg-[#0f55d8] active:scale-[0.99] text-white font-extrabold text-base flex items-center justify-center gap-1.5 transition-all duration-150 cursor-pointer select-none disabled:opacity-50"
           >
             <span className="font-geist">Continuar</span>
             <ArrowRight className="w-4 h-4 shrink-0" />

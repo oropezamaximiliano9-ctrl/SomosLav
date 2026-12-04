@@ -115,7 +115,7 @@ export function BagProcessingAndDeliveryView({
             <button
               onClick={onStartProcessing}
               disabled={startingProcess || !weightKilos}
-              className="px-5 py-2.5 bg-[#0f55d8] hover:bg-blue-700 text-white rounded-lg text-sm font-medium disabled:opacity-50 transition-colors"
+              className="px-5 py-2.5 bg-[#0f55d8] text-white rounded-lg text-sm font-medium disabled:opacity-50 transition-colors"
             >
               {startingProcess ? "Iniciando..." : "Iniciar Lavado"}
             </button>
@@ -173,7 +173,7 @@ export function BagProcessingAndDeliveryView({
           type="button"
           onClick={onDeliverBag}
           disabled={delivering}
-          className="w-full py-4 bg-[#0f55d8] hover:bg-[#0c4ab9] disabled:bg-blue-300 font-extrabold tracking-wide text-white rounded-2xl flex items-center justify-center transition-all cursor-pointer text-base"
+          className="w-full py-4 bg-[#0f55d8] disabled:bg-blue-300 font-extrabold tracking-wide text-white rounded-2xl flex items-center justify-center transition-all cursor-pointer text-base"
         >
           {delivering ? "Entregando..." : "Entregar"}
         </button>

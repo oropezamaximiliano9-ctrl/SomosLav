@@ -27,7 +27,7 @@ export function DashboardGeneralTab({
           <select
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value as "7d" | "4w" | "6m" | "all")}
-            className="appearance-none bg-white border border-gray-200 px-3 py-1.5 pr-8 rounded-lg text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer leading-none"
+            className="appearance-none bg-white border border-gray-200 px-3 py-1.5 pr-8 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer leading-none"
           >
             <option value="7d">Últimos 7 Días</option>
             <option value="4w">Últimos 4 Semanas</option>
@@ -59,7 +59,7 @@ export function DashboardGeneralTab({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* Metric 1: Completadas */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("completed")}
         >
           <div className="flex items-center justify-between">
@@ -95,7 +95,7 @@ export function DashboardGeneralTab({
 
         {/* Metric 2: Peso Promedio / Cesto */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("kilos")}
         >
           <div className="flex items-center justify-between">
@@ -137,7 +137,7 @@ export function DashboardGeneralTab({
 
         {/* Metric 3: Ingresos */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("revenue")}
         >
           <div className="flex items-center justify-between">
@@ -176,7 +176,7 @@ export function DashboardGeneralTab({
 
         {/* Metric 4: Ganancia Acumulada */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("profit")}
         >
           <div className="flex items-center justify-between">
@@ -214,7 +214,7 @@ export function DashboardGeneralTab({
 
         {/* Metric 5: Clientes nuevos */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("customers")}
         >
           <div className="flex items-center justify-between">
@@ -248,7 +248,7 @@ export function DashboardGeneralTab({
 
         {/* Metric 6: Clientes Recurrentes */}
         <div
-          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+          className="relative bg-white border border-slate-200 p-2.5 text-left flex flex-col justify-between min-h-[5.5rem] rounded-xl cursor-pointer transition-colors"
           onClick={() => toggleTooltip("recurrentes")}
         >
           <div className="flex items-center justify-between">
@@ -285,7 +285,7 @@ export function DashboardGeneralTab({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
         <div
-          className="relative bg-white border-slate-200 px-4 py-3 rounded-xl text-left flex flex-col justify-between cursor-pointer hover:bg-slate-50 transition-colors"
+          className="relative bg-white border-slate-200 px-4 py-3 rounded-xl text-left flex flex-col justify-between cursor-pointer transition-colors"
           onClick={() => toggleTooltip("services")}
         >
           <div>
@@ -295,7 +295,7 @@ export function DashboardGeneralTab({
                 className={`flex items-center gap-1 transition-colors ${
                   activeMetricTooltip === "services"
                     ? "text-blue-500"
-                    : "text-slate-400 hover:text-slate-600"
+                    : "text-slate-400"
                 }`}
               >
                 <span className="text-[9px] uppercase font-bold tracking-wider">Detalles</span>
@@ -316,7 +316,7 @@ export function DashboardGeneralTab({
         </div>
 
         <div
-          className="relative bg-white border-slate-200 px-4 py-3 rounded-xl text-left flex flex-col justify-between cursor-pointer hover:bg-slate-50 transition-colors"
+          className="relative bg-white border-slate-200 px-4 py-3 rounded-xl text-left flex flex-col justify-between cursor-pointer transition-colors"
           onClick={() => toggleTooltip("frequencies")}
         >
           <div>
@@ -326,7 +326,7 @@ export function DashboardGeneralTab({
                 className={`flex items-center gap-1 transition-colors ${
                   activeMetricTooltip === "frequencies"
                     ? "text-blue-500"
-                    : "text-slate-400 hover:text-slate-600"
+                    : "text-slate-400"
                 }`}
               >
                 <span className="text-[9px] uppercase font-bold tracking-wider">Detalles</span>

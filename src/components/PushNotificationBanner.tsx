@@ -65,7 +65,7 @@ export default function PushNotificationBanner({
           type="button"
           onClick={handleTestNotification}
           disabled={testSent}
-          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl shadow-xs transition-colors cursor-pointer shrink-0"
+          className="px-3 py-1.5 bg-emerald-600 text-white text-[11px] font-bold rounded-xl shadow-xs transition-colors cursor-pointer shrink-0"
         >
           <span>{testSent ? "¡Probando...!" : "Probar alerta"}</span>
         </button>
@@ -88,7 +88,7 @@ export default function PushNotificationBanner({
         type="button"
         onClick={handleSubscribe}
         disabled={loading}
-        className="w-full py-3 px-4 bg-linear-to-r from-blue-900 to-[#0f55d8] hover:from-blue-950 hover:to-[#0c48b8] active:scale-[0.99] text-white rounded-2xl font-bold text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
+        className="w-full py-3 px-4 bg-linear-to-r from-blue-900 to-[#0f55d8] active:scale-[0.99] text-white rounded-2xl font-bold text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
       >
         <BellRing className="w-4 h-4 text-amber-300 animate-pulse" />
         <span>{loading ? "Activando..." : "Activar Alertas de Llegada"}</span>

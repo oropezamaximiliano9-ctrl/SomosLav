@@ -62,14 +62,14 @@ export function LocationModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 p-4 rounded-xl font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+              className="flex-1 p-4 rounded-xl font-bold bg-gray-100 text-gray-700 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={savingLoc}
-              className="flex-1 p-4 rounded-xl font-bold bg-[#0f55d8] text-white hover:bg-[#0d4bc0] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 p-4 rounded-xl font-bold bg-[#0f55d8] text-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {savingLoc && <Loader2 className="w-4 h-4 animate-spin" />}
               Guardar

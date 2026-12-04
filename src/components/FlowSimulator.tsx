@@ -305,7 +305,7 @@ export default function FlowSimulator() {
                   type="button"
                   onClick={runStep1}
                   disabled={loading}
-                  className="text-[11px] font-bold px-3 py-1 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white rounded-lg cursor-pointer transition-colors"
+                  className="text-[11px] font-bold px-3 py-1 bg-[#0f55d8] text-white rounded-lg cursor-pointer transition-colors"
                 >
                   Pre-registrar
                 </button>
@@ -332,7 +332,7 @@ export default function FlowSimulator() {
                   <button
                     type="button"
                     onClick={() => navigate("/associate/link?bagId=CESTO-001&phone=9212393938")}
-                    className="text-[10px] font-bold px-2.5 py-1 border border-slate-200 hover:bg-slate-50 rounded-lg bg-white cursor-pointer"
+                    className="text-[10px] font-bold px-2.5 py-1 border border-slate-200 rounded-lg bg-white cursor-pointer"
                   >
                     Pantalla 🔍
                   </button>
@@ -340,7 +340,7 @@ export default function FlowSimulator() {
                     type="button"
                     onClick={runStep2Auto}
                     disabled={loading}
-                    className="text-[10px] font-bold px-2.5 py-1 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white rounded-lg cursor-pointer"
+                    className="text-[10px] font-bold px-2.5 py-1 bg-[#0f55d8] text-white rounded-lg cursor-pointer"
                   >
                     Auto ⚡
                   </button>
@@ -368,7 +368,7 @@ export default function FlowSimulator() {
                   <button
                     type="button"
                     onClick={openAssociateScanView}
-                    className="text-[10px] font-bold px-2.5 py-1 border border-slate-200 hover:bg-slate-50 rounded-lg bg-white cursor-pointer"
+                    className="text-[10px] font-bold px-2.5 py-1 border border-slate-200 rounded-lg bg-white cursor-pointer"
                   >
                     Ver 🧺
                   </button>
@@ -376,7 +376,7 @@ export default function FlowSimulator() {
                     type="button"
                     onClick={runStep3Auto}
                     disabled={loading}
-                    className="text-[10px] font-bold px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg cursor-pointer"
+                    className="text-[10px] font-bold px-2.5 py-1 bg-emerald-600 text-white rounded-lg cursor-pointer"
                   >
                     Crear Orden ⚡
                   </button>
@@ -403,7 +403,7 @@ export default function FlowSimulator() {
                 <button
                   type="button"
                   onClick={openAssociateScanView}
-                  className="text-[10px] font-bold px-3 py-1 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white rounded-lg cursor-pointer"
+                  className="text-[10px] font-bold px-3 py-1 bg-[#0f55d8] text-white rounded-lg cursor-pointer"
                 >
                   Ir a Orden #{activeOrderId || "ACTIVA"} 📦
                 </button>
@@ -421,7 +421,7 @@ export default function FlowSimulator() {
         type="button"
         onClick={openClientScanView}
         disabled={loading}
-        className="w-full py-3.5 px-4 bg-[#0f55d8] hover:bg-[#0c4ab9] text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+        className="w-full py-3.5 px-4 bg-[#0f55d8] text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
       >
         <Smartphone className="w-4 h-4" />
         <span>Simular Escaneo como Cliente 📱</span>
@@ -433,7 +433,7 @@ export default function FlowSimulator() {
         type="button"
         onClick={resetDemo}
         disabled={loading}
-        className="w-full py-3 px-4 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-100 rounded-2xl flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer"
+        className="w-full py-3 px-4 text-xs font-bold text-red-600 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer"
       >
         <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
         <span>Reiniciar Datos</span>

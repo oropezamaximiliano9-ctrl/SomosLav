@@ -34,7 +34,7 @@ export default function AssociateScanner() {
       <div className="mb-4 mt-1 shrink-0 w-full max-w-md mx-auto">
         <Link 
           to="/associate/link" 
-          className="flex items-center justify-center px-6 py-3 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white font-bold rounded-xl transition-all w-full text-sm shadow-xs"
+          className="flex items-center justify-center px-6 py-3 bg-[#0f55d8] text-white font-bold rounded-xl transition-all w-full text-sm shadow-xs"
         >
           <span>Vincular Pre-registro</span>
         </Link>
@@ -58,7 +58,7 @@ export default function AssociateScanner() {
             <>
               <button 
                 onClick={() => setIsCameraActive(false)}
-                className="absolute top-4 right-4 z-10 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 backdrop-blur-md transition-colors border border-white/10"
+                className="absolute top-4 right-4 z-10 bg-black/40 text-white rounded-full p-2 backdrop-blur-md transition-colors border border-white/10"
                 title="Apagar Cámara"
               >
                 <X className="w-4 h-4" />
@@ -92,7 +92,7 @@ export default function AssociateScanner() {
               </div>
               <button 
                 onClick={() => setIsCameraActive(true)}
-                className="px-6 py-3 bg-[#0f55d8] hover:bg-[#0d4bc0] text-white font-bold rounded-xl transition-all text-sm"
+                className="px-6 py-3 bg-[#0f55d8] text-white font-bold rounded-xl transition-all text-sm"
               >
                 Activar Cámara
               </button>

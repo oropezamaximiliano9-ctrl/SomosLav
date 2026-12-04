@@ -84,7 +84,7 @@ export function BagCustomerArrivalView({
               type="button"
               onClick={onNotifyArrival}
               disabled={notifyingArrival}
-              className="w-full py-4 px-4 bg-[#0f55d8] hover:bg-[#0c4ab9] active:scale-[0.98] text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 shadow-md shadow-blue-500/20 transition-all cursor-pointer select-none"
+              className="w-full py-4 px-4 bg-[#0f55d8] active:scale-[0.98] text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 shadow-md shadow-blue-500/20 transition-all cursor-pointer select-none"
             >
               {notifyingArrival ? (
                 <>

@@ -224,7 +224,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
               type="button"
               aria-label="Cerrar"
               onClick={onClose}
-              className="absolute right-4 top-4 z-20 cursor-pointer rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-50"
+              className="absolute right-4 top-4 z-20 cursor-pointer rounded-full p-1.5 text-slate-400 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -322,7 +322,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                       <button
                         type="button"
                         onClick={onClose}
-                        className="mt-4 w-full cursor-pointer select-none rounded-xl bg-[#0f55d8] py-2.5 text-base font-extrabold text-white transition-all duration-150 hover:bg-[#0d4bc0] active:scale-[0.99]"
+                        className="mt-4 w-full cursor-pointer select-none rounded-xl bg-[#0f55d8] py-2.5 text-base font-extrabold text-white transition-all duration-150 active:scale-[0.99]"
                       >
                         Entendido
                       </button>
@@ -461,7 +461,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                           className="group relative flex h-5 flex-1 cursor-pointer items-center focus:outline-none"
                           title={`Ir al Paso ${step}`}
                         >
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 transition-colors group-hover:bg-slate-300">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 transition-colors">
                             <div
                               className="h-full rounded-full bg-[#0f55d8] transition-all duration-300"
                               style={{ width: isActive ? '100%' : '0%' }}
@@ -602,7 +602,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                             type="submit"
                             tabIndex={formStep === 1 ? 0 : -1}
                             onMouseDown={(e) => e.preventDefault()}
-                            className="flex h-[42px] w-full cursor-pointer select-none items-center justify-center gap-1.5 rounded-xl bg-[#0f55d8] text-base font-extrabold text-white hover:bg-[#0d4bc0]"
+                            className="flex h-[42px] w-full cursor-pointer select-none items-center justify-center gap-1.5 rounded-xl bg-[#0f55d8] text-base font-extrabold text-white"
                           >
                             <span className="font-geist">Continuar</span>
                             <ArrowRight className="h-4 w-4" />
@@ -708,10 +708,10 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                                             setShowColoniaSuggestions(false);
                                             setFormError(null);
                                           }}
-                                          className="flex w-full cursor-pointer select-none items-center justify-between px-3.5 py-2 text-left text-xs font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#0f55d8]"
+                                          className="group flex w-full cursor-pointer select-none items-center justify-between px-3.5 py-2 text-left text-xs font-semibold text-slate-700 transition-colors active:bg-blue-50 active:text-[#0f55d8]"
                                         >
                                           <span>Colonia {col}</span>
-                                          <Check className="h-3.5 w-3.5 text-[#0f55d8] opacity-0 hover:opacity-100" />
+                                          <Check className="h-3.5 w-3.5 text-[#0f55d8] opacity-0 group-active:opacity-100" />
                                         </button>
                                       ))}
                                     </div>
@@ -724,7 +724,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                             type="submit"
                             disabled={loading}
                             tabIndex={formStep === 2 ? 0 : -1}
-                            className="flex h-[42px] w-full cursor-pointer select-none items-center justify-center gap-1.5 rounded-xl bg-[#0f55d8] text-base font-extrabold text-white hover:bg-[#0d4bc0] disabled:opacity-50"
+                            className="flex h-[42px] w-full cursor-pointer select-none items-center justify-center gap-1.5 rounded-xl bg-[#0f55d8] text-base font-extrabold text-white disabled:opacity-50"
                           >
                             {loading ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
