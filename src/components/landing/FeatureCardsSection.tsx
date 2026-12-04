@@ -152,7 +152,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
               <span className="editorial-stat-caption">de envío</span>
             </div>
           </div>
-          <p className="subtitle-desc">Lo pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
+          <p className="subtitle-desc">Pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
         </article>
 
         {/* Tarjeta 2: Precio único */}
@@ -171,7 +171,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
             </div>
           </div>
           <p className="subtitle-desc">
-            No cobramos por kilo. Si cabe en el cesto, el precio es el mismo.
+            No cobramos por kilo. Si cabe en el cesto, cuesta lo mismo.
           </p>
         </article>
       </section>
