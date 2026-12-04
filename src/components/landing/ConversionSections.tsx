@@ -58,7 +58,9 @@ export const ConversionSections: React.FC = () => {
       <section className="conv-section wa-help-section" aria-labelledby="wa-help-heading">
         <div className="conv-inner wa-help-inner">
           <h2 id="wa-help-heading" className="wa-help-title">
-            También puedes hacer tu pedido por aquí
+            Resolvemos
+            <br />
+            cualquier duda
           </h2>
           <a
             href={WHATSAPP_URL}
