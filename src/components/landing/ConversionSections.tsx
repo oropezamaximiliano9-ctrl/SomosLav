@@ -60,7 +60,7 @@ export const ConversionSections: React.FC = () => {
           <h2 id="wa-help-heading" className="wa-help-title">
             Resolvemos
             <br />
-            cualquier duda
+            tus dudas
           </h2>
           <a
             href={WHATSAPP_URL}
