@@ -28,8 +28,8 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: data.body,
-    icon: "https://i.ibb.co/VcVSqJbP/A5-DFA592-E652-4373-9358-BA9-DC228-E0-D7.webp",
-    badge: "https://i.ibb.co/VcVSqJbP/A5-DFA592-E652-4373-9358-BA9-DC228-E0-D7.webp",
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
     vibrate: [200, 100, 200, 100, 200],
     tag: data.tag || "somos-arrival-tag",
     renotify: true,

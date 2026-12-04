@@ -236,6 +236,19 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
+    const indexHtmlTemplate = readFileSync(path.join(distPath, "index.html"), "utf-8");
+
+    const sendIndexHtml = (req: express.Request, res: express.Response) => {
+      const forwardedProto = (req.headers["x-forwarded-proto"] as string | undefined)?.split(",")[0]?.trim();
+      const proto = forwardedProto || req.protocol || "https";
+      const host = req.get("host");
+      const html = host
+        ? indexHtmlTemplate.replaceAll('content="/og-image.jpg"', `content="${proto}://${host}/og-image.jpg"`)
+        : indexHtmlTemplate;
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.type("html").send(html);
+    };
+
     app.use(
       "/assets",
       express.static(path.join(distPath, "assets"), {
@@ -248,17 +261,15 @@ async function startServer() {
     });
     app.use(
       express.static(distPath, {
+        index: false,
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith("index.html") || filePath.endsWith("sw.js")) {
+          if (filePath.endsWith("sw.js")) {
             res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
           }
         },
       })
     );
-    app.get("*", (_req, res) => {
-      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-      res.sendFile(path.join(distPath, "index.html"));
-    });
+    app.get("*", sendIndexHtml);
   }
 
   const server = app.listen(PORT, "0.0.0.0", () => {

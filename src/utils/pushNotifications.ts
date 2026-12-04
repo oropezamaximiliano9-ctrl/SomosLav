@@ -70,8 +70,8 @@ export async function triggerLocalNotification(title: string, body: string, url:
       if (reg && reg.showNotification) {
         await reg.showNotification(title, {
           body,
-          icon: "https://i.ibb.co/VcVSqJbP/A5-DFA592-E652-4373-9358-BA9-DC228-E0-D7.webp",
-          badge: "https://i.ibb.co/VcVSqJbP/A5-DFA592-E652-4373-9358-BA9-DC228-E0-D7.webp",
+          icon: "/icon-192.png",
+          badge: "/icon-192.png",
           tag: `arrival-${Date.now()}`,
           renotify: true,
           data: { url }
@@ -87,7 +87,7 @@ export async function triggerLocalNotification(title: string, body: string, url:
   try {
     new Notification(title, {
       body,
-      icon: "https://i.ibb.co/VcVSqJbP/A5-DFA592-E652-4373-9358-BA9-DC228-E0-D7.webp"
+      icon: "/icon-192.png"
     });
   } catch (e) {
     console.warn("Direct Notification constructor failed:", e);
