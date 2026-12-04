@@ -285,7 +285,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                       </h2>
 
                       <p className="mb-4 max-w-[320px] text-[13.5px] leading-relaxed text-slate-500">
-                        Tu cesto ya está listo. Nos pondremos en contacto contigo al{' '}
+                        Nos pondremos en contacto contigo al{' '}
                         <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">
                           {formattedPhone}
                         </span>{' '}

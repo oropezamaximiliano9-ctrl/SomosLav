@@ -313,22 +313,6 @@ export default function Landing() {
     setFormError(null);
   };
 
-  const handleRequestBasketFromBottom = () => {
-    if (!preferredTime) {
-      const now = new Date();
-      const target = new Date(now);
-      target.setHours(0, 0, 0, 0);
-      const isTomorrow = now.getHours() >= 21;
-      if (isTomorrow) target.setDate(target.getDate() + 1);
-      const weekday = target.toLocaleDateString('es-ES', { weekday: 'long' });
-      const dayNum = target.getDate();
-      const monthShort = target.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
-      const text = `${weekday}, ${dayNum} ${monthShort}`;
-      setPreferredTime(isTomorrow ? `MAÑANA (${text})` : `HOY (${text})`);
-    }
-    openBottomSheet();
-  };
-
   const handlePhoneBlur = async () => {
     if (!phone || phone.length < 5) return;
     try {
@@ -533,11 +517,8 @@ export default function Landing() {
         handleNavbarClick={handleNavbarClick}
       />
 
-      {/* 3. Secciones de conversión: Cómo funciona, Preguntas frecuentes, CTA final y Footer */}
-      <ConversionSections
-        onRequestBasket={handleRequestBasketFromBottom}
-        onScrollToTop={handleNavbarClick}
-      />
+      {/* 3. Contacto directo (WhatsApp y llamada) y Footer */}
+      <ConversionSections />
 
       {/* 3. Bottom Sheet de Registro / Verificación */}
       <RegistrationBottomSheet

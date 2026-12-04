@@ -1,15 +1,12 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 
-interface ConversionSectionsProps {
-  onRequestBasket?: () => void;
-  onScrollToTop: () => void;
-}
-
-const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '529212393938').replace(/\D/g, '');
-const WHATSAPP_PREFILL = 'Hola, vengo de la página de SOMOS.';
+const WHATSAPP_NUMBER = '529212393938';
+const WHATSAPP_PREFILL = 'Hola, me interesa el servicio de lavandería';
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
 const PHONE_TEL_URL = `tel:+${WHATSAPP_NUMBER}`;
+const INSTAGRAM_URL = 'https://www.instagram.com/lavanderiasomos/';
+const FACEBOOK_URL = 'https://www.facebook.com/lavanderiasomos';
 const LOCAL_PHONE_DIGITS = WHATSAPP_NUMBER.length > 10 ? WHATSAPP_NUMBER.slice(-10) : WHATSAPP_NUMBER;
 const FORMATTED_PHONE =
   LOCAL_PHONE_DIGITS.length === 10
@@ -27,9 +24,35 @@ const WhatsAppIcon: React.FC = () => (
   </svg>
 );
 
-export const ConversionSections: React.FC<ConversionSectionsProps> = ({
-  onScrollToTop,
-}) => {
+const InstagramIcon: React.FC = () => (
+  <svg
+    className="landing-footer-social-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const FacebookIcon: React.FC = () => (
+  <svg
+    className="landing-footer-social-icon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M13.5 21v-7.5h2.55l.4-3h-2.95V8.6c0-.87.24-1.46 1.49-1.46h1.59V4.45c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.87 1.4-3.87 3.98v2.19H7.8v3h2.59V21h3.11Z" />
+  </svg>
+);
+
+export const ConversionSections: React.FC = () => {
   return (
     <div className="conversion-stack">
       {/* 1. Contacto directo por WhatsApp y llamada */}
@@ -60,20 +83,37 @@ export const ConversionSections: React.FC<ConversionSectionsProps> = ({
       {/* 2. Footer editorial discreto */}
       <footer className="landing-footer">
         <div className="landing-footer-inner">
-          <div className="landing-footer-brand">
-            <span className="landing-footer-wordmark">SOMOS</span>
-            <span className="landing-footer-meta">Lavandería a precio fijo · Coatzacoalcos</span>
+          <div className="landing-footer-top">
+            <div className="landing-footer-brand">
+              <span className="landing-footer-wordmark">SOMOS</span>
+              <span className="landing-footer-meta">Lavandería a domicilio</span>
+            </div>
+
+            <div className="landing-footer-socials" aria-label="Redes sociales">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="landing-footer-social-link"
+                aria-label="Instagram de SOMOS"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="landing-footer-social-link"
+                aria-label="Facebook de SOMOS"
+              >
+                <FacebookIcon />
+              </a>
+            </div>
           </div>
 
           <div className="landing-footer-bottom">
-            <span className="landing-footer-copy">© {new Date().getFullYear()} SOMOS</span>
-            <button
-              type="button"
-              onClick={onScrollToTop}
-              className="landing-footer-top-link"
-            >
-              Volver arriba
-            </button>
+            <span className="landing-footer-copy">© {new Date().getFullYear()} Somos</span>
+            <span className="landing-footer-location">Coatzacoalcos</span>
           </div>
         </div>
       </footer>
