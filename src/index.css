@@ -650,8 +650,6 @@ body.sheet-scroll-locked #app-scroll-container {
   border-top-left-radius: calc(20 * var(--u));
   border-top-right-radius: calc(20 * var(--u));
   box-shadow: 0 calc(-24 * var(--u)) calc(48 * var(--u)) calc(-16 * var(--u)) rgba(42, 30, 18, 0.30);
-  min-height: calc(100vh + 8 * var(--u));
-  min-height: calc(100svh + 8 * var(--u));
 }
 
 .header-2 {
@@ -670,48 +668,11 @@ body.sheet-scroll-locked #app-scroll-container {
 .section-colecciones {
   position: relative;
   width: 100%;
-  padding: 0 calc(22 * var(--u)) calc(24 * var(--u));
+  padding: calc(4 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  min-height: calc(100vh - 32 * var(--u));
-  min-height: calc(100svh - 32 * var(--u));
-}
-
-/* Título editorial introductorio antes de las tarjetas */
-.section-intro {
-  width: 100%;
-  max-width: calc(384 * var(--u));
-  padding: 0 0 calc(6 * var(--u));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.section-intro-kicker {
-  font-family: "Geist", sans-serif;
-  font-size: calc(17 * var(--u));
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: #2B2E3B;
-  text-align: center;
-  margin: 0 0 calc(8 * var(--u));
-}
-
-.section-intro-title {
-  font-family: "Inter", sans-serif;
-  font-size: calc(32 * var(--u));
-  font-weight: 700;
-  line-height: 1.09;
-  letter-spacing: -0.025em;
-  color: #0A0F23;
-  text-align: center;
-  text-wrap: balance;
-  margin: 0;
 }
 
 /* Tarjetas editoriales */
@@ -734,6 +695,7 @@ body.sheet-scroll-locked #app-scroll-container {
   box-sizing: border-box;
 }
 
+.title-group:last-child,
 .title-group:has(+ .card-connector) {
   margin-bottom: 0;
 }
@@ -888,7 +850,7 @@ body.sheet-scroll-locked #app-scroll-container {
 
 /* Contacto directo por WhatsApp */
 .wa-help-section {
-  padding-top: calc(16 * var(--u));
+  padding-top: calc(22 * var(--u));
   padding-bottom: calc(20 * var(--u));
 }
 
@@ -897,7 +859,7 @@ body.sheet-scroll-locked #app-scroll-container {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: calc(28 * var(--u));
+  padding-top: calc(46 * var(--u));
 }
 
 .wa-help-title {

@@ -127,18 +127,6 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       </header>
 
       <section className="section-colecciones">
-        {/* Título editorial introductorio antes de las tarjetas */}
-        <div className="section-intro">
-          <h2 className="section-intro-title">
-            Un pendiente
-            <br />
-            menos
-          </h2>
-        </div>
-
-        {/* Flecha ondulada animada que conecta el título con la tarjeta Sin pagar de más */}
-        <WavyArrowConnector lineRef={introLineRef} headRef={introHeadRef} />
-
         {/* Tarjeta 1: Entrega */}
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
@@ -156,6 +144,9 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
           </div>
           <p className="subtitle-desc">Pides desde tu celular, con recolección y entrega a domicilio gratis.</p>
         </article>
+
+        {/* Flecha ondulada animada que conecta la Tarjeta 1 con la Tarjeta 2 */}
+        <WavyArrowConnector lineRef={introLineRef} headRef={introHeadRef} />
 
         {/* Tarjeta 2: Precio único */}
         <article className="title-group title-group--editorial">
