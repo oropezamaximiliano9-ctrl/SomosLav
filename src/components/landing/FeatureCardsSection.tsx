@@ -127,25 +127,14 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       </header>
 
       <section className="section-colecciones">
-        <div className="section-intro-header">
-          <h2 className="section-intro-title">Todo incluido</h2>
-          <p className="section-intro-subtitle">
-            <span>Lavado</span>
-            <span className="section-intro-plus" aria-hidden="true">+</span>
-            <span>Secado</span>
-            <span className="section-intro-plus" aria-hidden="true">+</span>
-            <span>Doblado</span>
-          </p>
-        </div>
-
         {/* Tarjeta 1: Entrega */}
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
-            <h3 className="section-title">
+            <h2 className="section-title">
               <span className="word-blue">Sin salir</span>
               <br />
               de casa
-            </h3>
+            </h2>
             <div className="editorial-stat" aria-label="0 pesos de envío">
               <span className="editorial-stat-value">
                 <span className="editorial-stat-currency">$</span>0
@@ -162,11 +151,11 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         {/* Tarjeta 2: Precio único */}
         <article className="title-group title-group--editorial">
           <div className="editorial-header">
-            <h3 className="section-title">
+            <h2 className="section-title">
               <span className="word-blue">Sin pagar</span>
               <br />
               de más
-            </h3>
+            </h2>
             <div className="editorial-stat" aria-label="95 pesos por cesto">
               <span className="editorial-stat-value">
                 <span className="editorial-stat-currency">$</span>95
