@@ -265,7 +265,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         width={768}
         height={1376}
         fetchPriority="high"
-        decoding="async"
+        decoding="sync"
       />
       <div className="hero-gradient" />
 

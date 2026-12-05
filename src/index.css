@@ -254,6 +254,8 @@ body.sheet-scroll-locked #app-scroll-container {
   display: flex;
   flex-direction: column;
   z-index: 0;
+  isolation: isolate;
+  will-change: transform;
   background-color: #3c464f;
 }
 
@@ -264,6 +266,7 @@ body.sheet-scroll-locked #app-scroll-container {
   height: 100%;
   object-fit: cover;
   object-position: bottom;
+  transform: translate3d(0, 0, 0);
   pointer-events: none;
   user-select: none;
 }
@@ -302,7 +305,7 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .hero-title {
   font-size: calc(32 * var(--u));
-  font-weight: 700;
+  font-weight: 600;
   color: white;
   line-height: 1.09;
   letter-spacing: -0.04em;
@@ -411,6 +414,9 @@ body.sheet-scroll-locked #app-scroll-container {
   background: rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   color: #ffffff;
   padding: calc(7 * var(--u)) calc(12 * var(--u));
   border-radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 calc(12 * var(--u));
@@ -468,6 +474,10 @@ body.sheet-scroll-locked #app-scroll-container {
   background: rgba(255, 255, 255, 0.68);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  isolation: isolate;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: calc(24 * var(--u));
   box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.16),
