@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Drawer } from 'vaul';
-import { motion } from 'motion/react';
 import {
   X,
   Info,
@@ -269,12 +268,9 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                       : `${cleanCalle}, ${cleanColonia}`;
 
                   return (
-                    <motion.div
+                    <div
                       key="step-registered"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.15 }}
-                      className="flex w-full flex-col items-center justify-center pb-1 pt-2 text-center font-geist"
+                      className="animate-sheet-fade-in flex w-full flex-col items-center justify-center pb-1 pt-2 text-center font-geist"
                     >
                       <div className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-100 bg-emerald-50 text-emerald-600">
                         <CheckCircle2 className="h-5.5 w-5.5" />
@@ -326,16 +322,13 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                       >
                         Entendido
                       </button>
-                    </motion.div>
+                    </div>
                   );
                 })()
               ) : formStep === 'verifying' ? (
-                <motion.div
+                <div
                   key="step-verifying"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.15 }}
-                  className="flex w-full select-none flex-col items-center justify-center py-6 text-center"
+                  className="animate-sheet-fade-in flex w-full select-none flex-col items-center justify-center py-6 text-center"
                 >
                   <div className="relative mb-6 flex h-20 w-20 items-center justify-center">
                     <div
@@ -415,10 +408,9 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                   </div>
 
                   <div className="mt-6 h-1 w-full max-w-sm overflow-hidden rounded-full bg-slate-200">
-                    <motion.div
-                      className="h-full bg-[#0f55d8]"
-                      initial={{ width: '0%' }}
-                      animate={{
+                    <div
+                      className="h-full bg-[#0f55d8] transition-[width] duration-700 ease-out"
+                      style={{
                         width:
                           verificationProgress === 0
                             ? '15%'
@@ -428,17 +420,13 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                             ? '75%'
                             : '100%',
                       }}
-                      transition={{ duration: 0.8 }}
                     />
                   </div>
-                </motion.div>
+                </div>
               ) : (
-                <motion.div
+                <div
                   key="active-steps-slider"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.15 }}
-                  className="relative flex w-full flex-col"
+                  className="animate-sheet-fade-in relative flex w-full flex-col"
                 >
                   {/* Segmented Progress Indicator */}
                   <div className="mb-1 flex shrink-0 justify-center gap-2">
@@ -739,7 +727,7 @@ export const RegistrationBottomSheet: React.FC<RegistrationBottomSheetProps> = (
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
             </div>
           </div>

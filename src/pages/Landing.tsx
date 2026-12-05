@@ -1,4 +1,4 @@
-import { useState, useContext, useRef, FormEvent, useEffect } from 'react';
+import { useState, useContext, useRef, FormEvent, useEffect, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RoleContext } from '../App';
 import { getColoniaDistance, asyncGetColoniaDistance } from '../utils/distance';
@@ -26,7 +26,12 @@ const loadFirestore = () => {
 import { HeroSection } from '../components/landing/HeroSection';
 import { FeatureCardsSection } from '../components/landing/FeatureCardsSection';
 import { ConversionSections } from '../components/landing/ConversionSections';
-import { RegistrationBottomSheet } from '../components/landing/RegistrationBottomSheet';
+
+const loadRegistrationBottomSheet = () =>
+  import('../components/landing/RegistrationBottomSheet').then((m) => ({
+    default: m.RegistrationBottomSheet,
+  }));
+const RegistrationBottomSheet = lazy(loadRegistrationBottomSheet);
 
 export default function Landing() {
   const { role, setRole } = useContext(RoleContext);
@@ -60,6 +65,15 @@ export default function Landing() {
       container.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
 
   // State: User Data & Registration Flow
   const [name, setName] = useState(() => localStorage.getItem('user_name') || '');
@@ -263,7 +277,26 @@ export default function Landing() {
   };
 
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
+  const [hasMountedBottomSheet, setHasMountedBottomSheet] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  // Warm the RegistrationBottomSheet chunk after initial paint so tapping a date opens instantly
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => {
+        void loadRegistrationBottomSheet();
+      }, { timeout: 2500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => {
+      void loadRegistrationBottomSheet();
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const isPhoneError = Boolean(formError?.toLowerCase().includes('teléfono'));
 
@@ -317,6 +350,8 @@ export default function Landing() {
 
   const openBottomSheet = () => {
     void loadFirestore();
+    void loadRegistrationBottomSheet();
+    setHasMountedBottomSheet(true);
     setIsBottomSheetOpen(true);
     setRegistered(false);
     setGpsAutofillError(null);
@@ -545,46 +580,50 @@ export default function Landing() {
       {/* 3. Contacto directo (WhatsApp y llamada) y Footer */}
       <ConversionSections />
 
-      {/* 3. Bottom Sheet de Registro / Verificación */}
-      <RegistrationBottomSheet
-        isOpen={isBottomSheetOpen}
-        onClose={() => {
-          dismissKeyboard();
-          setIsBottomSheetOpen(false);
-        }}
-        formError={formError}
-        setFormError={setFormError}
-        registered={registered}
-        name={name}
-        phone={phone}
-        setPhone={setPhone}
-        addressCalle={addressCalle}
-        setAddressCalle={setAddressCalle}
-        addressColonia={addressColonia}
-        setAddressColonia={setAddressColonia}
-        preferredTime={preferredTime}
-        formStep={formStep}
-        setFormStep={setFormStep}
-        verificationProgress={verificationProgress}
-        calculatedDistance={calculatedDistance}
-        loading={loading}
-        isPhoneError={isPhoneError}
-        handlePhoneBlur={handlePhoneBlur}
-        goToStep2={goToStep2}
-        submitStep2AndVerify={submitStep2AndVerify}
-        gpsAutofillLoading={gpsAutofillLoading}
-        gpsAutofillError={gpsAutofillError}
-        handleAddressInputClick={handleAddressInputClick}
-        showColoniaSuggestions={showColoniaSuggestions}
-        setShowColoniaSuggestions={setShowColoniaSuggestions}
-        setGpsCoords={setGpsCoords}
-        viewportRef={viewportRef}
-        phoneInputRef={phoneInputRef}
-        calleInputRef={calleInputRef}
-        step1Ref={step1Ref}
-        step2Ref={step2Ref}
-        sliderHeight={sliderHeight}
-      />
+      {/* 4. Bottom Sheet de Registro / Verificación (cargado bajo demanda) */}
+      {hasMountedBottomSheet && (
+        <Suspense fallback={null}>
+          <RegistrationBottomSheet
+            isOpen={isBottomSheetOpen}
+            onClose={() => {
+              dismissKeyboard();
+              setIsBottomSheetOpen(false);
+            }}
+            formError={formError}
+            setFormError={setFormError}
+            registered={registered}
+            name={name}
+            phone={phone}
+            setPhone={setPhone}
+            addressCalle={addressCalle}
+            setAddressCalle={setAddressCalle}
+            addressColonia={addressColonia}
+            setAddressColonia={setAddressColonia}
+            preferredTime={preferredTime}
+            formStep={formStep}
+            setFormStep={setFormStep}
+            verificationProgress={verificationProgress}
+            calculatedDistance={calculatedDistance}
+            loading={loading}
+            isPhoneError={isPhoneError}
+            handlePhoneBlur={handlePhoneBlur}
+            goToStep2={goToStep2}
+            submitStep2AndVerify={submitStep2AndVerify}
+            gpsAutofillLoading={gpsAutofillLoading}
+            gpsAutofillError={gpsAutofillError}
+            handleAddressInputClick={handleAddressInputClick}
+            showColoniaSuggestions={showColoniaSuggestions}
+            setShowColoniaSuggestions={setShowColoniaSuggestions}
+            setGpsCoords={setGpsCoords}
+            viewportRef={viewportRef}
+            phoneInputRef={phoneInputRef}
+            calleInputRef={calleInputRef}
+            step1Ref={step1Ref}
+            step2Ref={step2Ref}
+            sliderHeight={sliderHeight}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

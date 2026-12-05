@@ -222,6 +222,15 @@ function AppContent() {
     navigate('/');
   };
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
+
   const isLandingPage = location.pathname === '/';
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 

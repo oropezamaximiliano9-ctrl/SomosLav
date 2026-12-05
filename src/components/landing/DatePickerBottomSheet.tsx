@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ArrowRight } from 'lucide-react';
 import { useBodyScrollLock } from '../../utils/keyboard';
 
-export interface CustomDateOption {
+interface CustomDateOption {
   date: Date;
   key: string;
   weekdayShort: string;
@@ -128,7 +127,10 @@ export const DatePickerBottomSheet: React.FC<DatePickerBottomSheetProps> = ({
           aria-label="Cerrar selector de fechas"
           className="absolute right-4 top-4 p-1.5 text-slate-400 transition-colors rounded-full cursor-pointer z-20"
         >
-          <X className="w-4 h-4" />
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
 
         <div
@@ -182,7 +184,10 @@ export const DatePickerBottomSheet: React.FC<DatePickerBottomSheetProps> = ({
             className="w-full py-2 mt-4 rounded-xl bg-[#0f55d8] active:scale-[0.99] text-white font-extrabold text-base flex items-center justify-center gap-1.5 transition-all duration-150 cursor-pointer select-none disabled:opacity-50"
           >
             <span className="font-geist">Continuar</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
           </button>
         </div>
       </div>

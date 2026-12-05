@@ -12,6 +12,9 @@ export function playArrivalChime(): void {
     gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+    osc.onended = () => {
+      void audioCtx.close().catch(() => {});
+    };
     osc.start();
     osc.stop(audioCtx.currentTime + 0.6);
   } catch (e) {

@@ -9,11 +9,30 @@ interface FeatureCardsSectionProps {
   handleNavbarClick: () => void;
 }
 
+const ARROW_TIP_Y = 98;
+const ARROW_HEAD_D = `M 30.5 ${(ARROW_TIP_Y - 12.5).toFixed(2)} L 42 ${ARROW_TIP_Y.toFixed(2)} L 53.5 ${(ARROW_TIP_Y - 12.5).toFixed(2)}`;
+
+const smoothstep = (a: number, b: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+// Precompute invariant geometry samples for the 64-segment wavy connector
+const WAVE_SAMPLES = Array.from({ length: 65 }, (_, i) => {
+  const u = i / 64;
+  return {
+    prefix: i === 0 ? 'M ' : ' L ',
+    yStr: ' ' + (10 + u * 84).toFixed(2),
+    amp: 4 * smoothstep(0, 0.08, u) * (1 - smoothstep(0.84, 1, u)),
+    baseAngle: u * 2.4 * Math.PI * 2,
+  };
+});
+
 const WavyArrowConnector: React.FC<{
+  containerRef: React.RefObject<HTMLDivElement | null>;
   lineRef: React.RefObject<SVGPathElement | null>;
-  headRef: React.RefObject<SVGPathElement | null>;
-}> = ({ lineRef, headRef }) => (
-  <div className="card-connector" aria-hidden="true">
+}> = ({ containerRef, lineRef }) => (
+  <div ref={containerRef} className="card-connector" aria-hidden="true">
     <svg width="84" height="110" viewBox="0 0 84 110" fill="none">
       <path
         ref={lineRef}
@@ -23,7 +42,7 @@ const WavyArrowConnector: React.FC<{
         strokeLinejoin="round"
       />
       <path
-        ref={headRef}
+        d={ARROW_HEAD_D}
         stroke="#0A0F23"
         strokeWidth="3.6"
         strokeLinecap="round"
@@ -41,49 +60,43 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
   handleNavbarClick,
 }) => {
   const navigate = useNavigate();
+  const connectorRef = useRef<HTMLDivElement>(null);
   const introLineRef = useRef<SVGPathElement>(null);
-  const introHeadRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    const arrows = [
-      { line: introLineRef.current, head: introHeadRef.current },
-    ].filter((a): a is { line: SVGPathElement; head: SVGPathElement } => Boolean(a.line && a.head));
-
-    if (arrows.length === 0) return;
+    const lineEl = introLineRef.current;
+    const containerEl = connectorRef.current;
+    if (!lineEl || !containerEl) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let phase = 0;
     let last: number | null = null;
     let rafId = 0;
-
-    const smoothstep = (a: number, b: number, x: number) => {
-      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
-      return t * t * (3 - 2 * t);
-    };
-
-    const tipY = 98;
-    const headD =
-      'M 30.5 ' + (tipY - 12.5).toFixed(2) + ' L 42 ' + tipY.toFixed(2) + ' L 53.5 ' + (tipY - 12.5).toFixed(2);
+    let isInView = false;
+    let isTabVisible = !document.hidden;
 
     const drawFrame = () => {
+      const phaseShift = phase * 3.2;
       let d = '';
-      for (let i = 0; i <= 64; i++) {
-        const u = i / 64;
-        const y = 10 + u * 84;
-        const env = smoothstep(0, 0.08, u) * (1 - smoothstep(0.84, 1, u));
-        const x = 42 + 4 * env * Math.sin(u * 2.4 * Math.PI * 2 - phase * 3.2);
-        d += (i === 0 ? 'M ' : ' L ') + x.toFixed(2) + ' ' + y.toFixed(2);
+      for (let i = 0; i < WAVE_SAMPLES.length; i++) {
+        const s = WAVE_SAMPLES[i];
+        const x = 42 + s.amp * Math.sin(s.baseAngle - phaseShift);
+        d += s.prefix + x.toFixed(2) + s.yStr;
       }
-      for (const arrow of arrows) {
-        arrow.line.setAttribute('d', d);
-        arrow.head.setAttribute('d', headD);
-      }
+      lineEl.setAttribute('d', d);
     };
 
-    if (prefersReducedMotion) {
-      drawFrame();
-      return;
-    }
+    // Draw initial frame immediately so SSR/first paint has the wave path
+    drawFrame();
+    if (prefersReducedMotion) return;
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      last = null;
+    };
 
     const animate = (ts: number) => {
       if (last === null) last = ts;
@@ -93,8 +106,34 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
       rafId = requestAnimationFrame(animate);
     };
 
-    rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
+    const syncLoop = () => {
+      if (isInView && isTabVisible) {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      } else {
+        stopLoop();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? false;
+        syncLoop();
+      },
+      { rootMargin: '80px 0px' }
+    );
+    observer.observe(containerEl);
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      syncLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, []);
 
   return (
@@ -146,7 +185,7 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         </article>
 
         {/* Flecha ondulada animada que conecta la Tarjeta 1 con la Tarjeta 2 */}
-        <WavyArrowConnector lineRef={introLineRef} headRef={introHeadRef} />
+        <WavyArrowConnector containerRef={connectorRef} lineRef={introLineRef} />
 
         {/* Tarjeta 2: Precio único */}
         <article className="title-group title-group--editorial">

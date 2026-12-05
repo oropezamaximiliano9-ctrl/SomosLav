@@ -163,8 +163,13 @@ body.sheet-scroll-locked #app-scroll-container {
   font-size: 16px;
 }
 
-.form-content-inner {
-  opacity: 1;
+@keyframes sheet-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-sheet-fade-in {
+  animation: sheet-fade-in 150ms ease-out both;
 }
 
 /* Pure CSS compositor-only emoji animations (zero main-thread JS contention during keyboard open) */
@@ -181,12 +186,6 @@ body.sheet-scroll-locked #app-scroll-container {
   12% { transform: scale(1.18) rotate(6deg); }
   24% { transform: scale(0.95) rotate(-4deg); }
   36% { transform: scale(1.08) rotate(2deg); }
-}
-
-@keyframes sheet-emoji-ring {
-  0%, 55%, 100% { transform: rotate(0deg); }
-  10%, 30% { transform: rotate(-12deg); }
-  20%, 40% { transform: rotate(12deg); }
 }
 
 @keyframes sheet-emoji-bounce {
@@ -206,20 +205,15 @@ body.sheet-scroll-locked #app-scroll-container {
   animation: sheet-emoji-grin 2.2s ease-in-out infinite;
 }
 
-.animate-sheet-ring {
-  display: inline-block;
-  animation: sheet-emoji-ring 2.2s ease-in-out infinite;
-}
-
 .animate-sheet-bounce {
   display: inline-block;
   animation: sheet-emoji-bounce 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-sheet-fade-in,
   .animate-sheet-wave,
   .animate-sheet-grin,
-  .animate-sheet-ring,
   .animate-sheet-bounce {
     animation: none;
   }
@@ -340,9 +334,6 @@ body.sheet-scroll-locked #app-scroll-container {
   font-family: "Geist", sans-serif;
 }
 
-.hero-price .dollar { font-weight: inherit; }
-.hero-price .amount { font-weight: inherit; }
-
 /* Etiqueta estática del precio */
 .mi-resaltado {
   position: relative;
@@ -407,17 +398,14 @@ body.sheet-scroll-locked #app-scroll-container {
   pointer-events: none;
   /* Respaldo para navegadores antiguos sin container queries (cqh/cqw) */
   --hero-img-h: max(var(--app-stable-height, 100vh), 179.1667vw);
-  --hero-img-w: max(100vw, calc(0.55814 * var(--app-stable-height, 100vh)));
-  --cesto-anchor-x: calc(50% - 0.195 * var(--hero-img-w));
   --cesto-anchor-y: calc(0.465 * var(--hero-img-h));
 }
 
 @supports (container-type: size) and (height: 1cqh) {
   .hero-badge-stage {
     container-type: size;
-    /* Esquina superior izquierda del cesto en la foto 768x1376 (x=234px, y desde abajo=640px) */
+    /* Esquina superior izquierda del cesto en la foto 768x1376 (y desde abajo=640px) */
     --hero-img-h: max(100cqh, 179.1667cqw);
-    --hero-img-w: max(100cqw, 55.814cqh);
   }
 }
 
@@ -450,14 +438,7 @@ body.sheet-scroll-locked #app-scroll-container {
   white-space: nowrap;
 }
 
-.hero-badge-main {
-  font-size: calc(13 * var(--u));
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
+.hero-badge-main,
 .hero-badge-sub {
   font-size: calc(13 * var(--u));
   font-weight: 500;
