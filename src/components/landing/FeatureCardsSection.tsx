@@ -130,7 +130,9 @@ export const FeatureCardsSection: React.FC<FeatureCardsSectionProps> = ({
         {/* Título editorial introductorio antes de las tarjetas */}
         <div className="section-intro">
           <h2 className="section-intro-title">
-            Todo resuelto
+            Un pendiente
+            <br />
+            menos
           </h2>
         </div>
 
