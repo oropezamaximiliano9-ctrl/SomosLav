@@ -1053,7 +1053,7 @@ body.sheet-scroll-locked #app-scroll-container {
   display: inline-block;
   font-family: "Geist", sans-serif;
   font-size: calc(13 * var(--u));
-  font-weight: 500;
+  font-weight: 400;
   color: rgba(10, 15, 35, 0.54);
   background: transparent;
   border: 0;
