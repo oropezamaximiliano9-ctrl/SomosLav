@@ -473,8 +473,8 @@ body.sheet-scroll-locked #app-scroll-container {
   position: relative;
   z-index: 10;
   padding: 0 calc(16 * var(--u));
-  padding-bottom: calc(16 * var(--u));
-  padding-bottom: calc(16 * var(--u) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(21 * var(--u));
+  padding-bottom: calc(21 * var(--u) + env(safe-area-inset-bottom, 0px));
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -719,7 +719,7 @@ body.sheet-scroll-locked #app-scroll-container {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: calc(18 * var(--u));
+  margin-bottom: calc(22 * var(--u));
   background: #FFFFFF;
   padding: calc(24 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u));
   border-radius: calc(24 * var(--u));
@@ -731,25 +731,8 @@ body.sheet-scroll-locked #app-scroll-container {
   box-sizing: border-box;
 }
 
-.title-group:last-child,
-.title-group:has(+ .card-connector) {
+.title-group:last-child {
   margin-bottom: 0;
-}
-
-/* Conector de flecha ondulada entre tarjetas */
-.card-connector {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: calc(4 * var(--u)) 0 0;
-  background: transparent;
-}
-
-.card-connector svg {
-  width: calc(84 * var(--u));
-  height: calc(110 * var(--u));
-  display: block;
 }
 
 .section-title {
@@ -854,6 +837,15 @@ body.sheet-scroll-locked #app-scroll-container {
   text-wrap: pretty;
   padding-top: calc(16 * var(--u));
   border-top: 1px solid rgba(10, 15, 35, 0.08);
+}
+
+.editorial-stat--centered {
+  align-self: center;
+  padding-bottom: calc(2 * var(--u));
+}
+
+.editorial-stat-value--compact {
+  font-size: calc(34 * var(--u));
 }
 
 /* ==========================================================================
