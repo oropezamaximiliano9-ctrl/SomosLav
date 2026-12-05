@@ -1,13 +1,14 @@
-import { useState, useEffect, useLayoutEffect, useRef, createContext, useContext } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, createContext, useContext, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing';
-import BagFlow from './pages/BagFlow';
-import Dashboard from './pages/Dashboard';
-import LoginPage from './pages/LoginPage';
-import AssociateScanner from './pages/AssociateScanner';
-import AssociateSimulator from './pages/AssociateSimulator';
-import AssociateAssignPreRegistered from './pages/AssociateAssignPreRegistered';
-import GlobalArrivalListener from './components/GlobalArrivalListener';
+
+const BagFlow = lazy(() => import('./pages/BagFlow'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const AssociateScanner = lazy(() => import('./pages/AssociateScanner'));
+const AssociateSimulator = lazy(() => import('./pages/AssociateSimulator'));
+const AssociateAssignPreRegistered = lazy(() => import('./pages/AssociateAssignPreRegistered'));
+const GlobalArrivalListener = lazy(() => import('./components/GlobalArrivalListener'));
 
 export const RoleContext = createContext<{
   role: 'customer' | 'associate' | 'admin';
@@ -334,17 +335,29 @@ function AppContent() {
 
       {/* Main Content Area */}
       <main className={mainClasses}>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/cesto/:id" element={<BagFlow />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/scanner" element={<AssociateScanner />} />
-          <Route path="/associate/link" element={<AssociateAssignPreRegistered />} />
-          <Route path="/simulator" element={<AssociateSimulator />} />
-        </Routes>
+        <Suspense
+          fallback={
+            <div className="min-h-[60svh] w-full flex items-center justify-center bg-[#FFFCEF]">
+              <div className="w-6 h-6 rounded-full border-2 border-slate-300 border-t-[#0f55d8] animate-spin" />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/cesto/:id" element={<BagFlow />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/scanner" element={<AssociateScanner />} />
+            <Route path="/associate/link" element={<AssociateAssignPreRegistered />} />
+            <Route path="/simulator" element={<AssociateSimulator />} />
+          </Routes>
+        </Suspense>
 
-        <GlobalArrivalListener />
+        {(role === 'associate' || role === 'admin') && (
+          <Suspense fallback={null}>
+            <GlobalArrivalListener />
+          </Suspense>
+        )}
       </main>
     </div>
   );

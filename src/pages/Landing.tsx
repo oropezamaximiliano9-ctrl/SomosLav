@@ -1,10 +1,26 @@
 import { useState, useContext, useRef, FormEvent, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RoleContext } from '../App';
-import { db } from '../firebase';
-import { collection, doc, getDocs, updateDoc, setDoc, query, where } from 'firebase/firestore';
 import { getColoniaDistance, asyncGetColoniaDistance } from '../utils/distance';
 import { dismissKeyboard } from '../utils/keyboard';
+
+let firestoreLoaderPromise: Promise<{
+  db: typeof import('../firebase').db;
+  firestore: typeof import('firebase/firestore');
+}> | null = null;
+
+const loadFirestore = () => {
+  if (!firestoreLoaderPromise) {
+    firestoreLoaderPromise = Promise.all([
+      import('../firebase'),
+      import('firebase/firestore'),
+    ]).then(([fb, firestore]) => ({
+      db: fb.db,
+      firestore,
+    }));
+  }
+  return firestoreLoaderPromise;
+};
 
 // Modular Landing Subcomponents
 import { HeroSection } from '../components/landing/HeroSection';
@@ -300,6 +316,7 @@ export default function Landing() {
   }, [formStep, isBottomSheetOpen]);
 
   const openBottomSheet = () => {
+    void loadFirestore();
     setIsBottomSheetOpen(true);
     setRegistered(false);
     setGpsAutofillError(null);
@@ -316,8 +333,12 @@ export default function Landing() {
   const handlePhoneBlur = async () => {
     if (!phone || phone.length < 5) return;
     try {
-      const q = query(collection(db, 'users'), where('phone', '==', phone.trim()));
-      const snap = await getDocs(q);
+      const { db, firestore } = await loadFirestore();
+      const q = firestore.query(
+        firestore.collection(db, 'users'),
+        firestore.where('phone', '==', phone.trim())
+      );
+      const snap = await firestore.getDocs(q);
       if (!snap.empty) {
         const data = snap.docs[0].data();
         if (data.name) setName(data.name);
@@ -378,8 +399,12 @@ export default function Landing() {
   };
 
   const dbPreregister = async (distanceKmValue: number) => {
-    const usersQuery = query(collection(db, 'users'), where('phone', '==', phone.trim()));
-    const usersSnap = await getDocs(usersQuery);
+    const { db, firestore } = await loadFirestore();
+    const usersQuery = firestore.query(
+      firestore.collection(db, 'users'),
+      firestore.where('phone', '==', phone.trim())
+    );
+    const usersSnap = await firestore.getDocs(usersQuery);
     let userId: string;
 
     if (!usersSnap.empty) {
@@ -396,7 +421,7 @@ export default function Landing() {
 
       if (distKm) localStorage.setItem('user_distance_km', String(distKm));
 
-      await updateDoc(doc(db, 'users', userId), {
+      await firestore.updateDoc(firestore.doc(db, 'users', userId), {
         name: resolvedName,
         deliveryPreference: pref,
         addressColonia: col,
@@ -410,7 +435,7 @@ export default function Landing() {
 
       if (distKm) localStorage.setItem('user_distance_km', String(distKm));
 
-      await setDoc(doc(db, 'users', userId), {
+      await firestore.setDoc(firestore.doc(db, 'users', userId), {
         id: userId,
         name: name || '',
         phone: phone.trim(),

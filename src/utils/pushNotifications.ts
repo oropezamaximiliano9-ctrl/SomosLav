@@ -1,6 +1,4 @@
 // Helper for Push Notifications and PWA registration
-import { doc, setDoc } from "firebase/firestore";
-import { db } from "../firebase";
 
 // Register service worker
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
@@ -41,6 +39,10 @@ export async function requestNotificationPermissionAndSubscribe(
 
     // Save device subscription record in Firestore under `associate_devices`
     const deviceId = `device_${userId}_${navigator.userAgent.replace(/[^a-zA-Z0-9]/g, "").slice(-16)}`;
+    const [{ db }, { doc, setDoc }] = await Promise.all([
+      import("../firebase"),
+      import("firebase/firestore")
+    ]);
 
     await setDoc(doc(db, "associate_devices", deviceId), {
       deviceId,

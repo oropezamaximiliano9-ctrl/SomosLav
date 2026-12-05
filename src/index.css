@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@200;300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -261,6 +260,10 @@ body.sheet-scroll-locked #app-scroll-container {
 
 .hero-bg {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -395,15 +398,27 @@ body.sheet-scroll-locked #app-scroll-container {
 /* Escenario 1:1 sobre el hero para anclar la etiqueta exacto a la geometría cover (768x1376) de la foto */
 .hero-badge-stage {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  container-type: size;
-  /* Esquina superior izquierda del cesto en la foto 768x1376 (x=234px, y desde abajo=640px) */
-  --hero-img-h: max(100cqh, 179.1667cqw);
-  --hero-img-w: max(100cqw, 55.814cqh);
+  /* Respaldo para navegadores antiguos sin container queries (cqh/cqw) */
+  --hero-img-h: max(var(--app-stable-height, 100vh), 179.1667vw);
+  --hero-img-w: max(100vw, calc(0.55814 * var(--app-stable-height, 100vh)));
   --cesto-anchor-x: calc(50% - 0.195 * var(--hero-img-w));
   --cesto-anchor-y: calc(0.465 * var(--hero-img-h));
+}
+
+@supports (container-type: size) and (height: 1cqh) {
+  .hero-badge-stage {
+    container-type: size;
+    /* Esquina superior izquierda del cesto en la foto 768x1376 (x=234px, y desde abajo=640px) */
+    --hero-img-h: max(100cqh, 179.1667cqw);
+    --hero-img-w: max(100cqw, 55.814cqh);
+  }
 }
 
 /* Etiqueta flotante con el fondo oscuro translúcido original, esquina en punta y acento azul */
@@ -458,8 +473,8 @@ body.sheet-scroll-locked #app-scroll-container {
   position: relative;
   z-index: 10;
   padding: 0 calc(16 * var(--u));
-  padding-bottom: calc(21 * var(--u));
-  padding-bottom: calc(21 * var(--u) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(16 * var(--u));
+  padding-bottom: calc(16 * var(--u) + env(safe-area-inset-bottom, 0px));
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -487,6 +502,17 @@ body.sheet-scroll-locked #app-scroll-container {
   align-items: center;
   gap: 0;
   overflow: hidden;
+}
+
+/* Respaldo legible en navegadores muy antiguos sin backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-badge {
+    background: rgba(15, 23, 42, 0.72);
+  }
+
+  .hero-capsule {
+    background: rgba(255, 255, 255, 0.92);
+  }
 }
 
 .date-title {

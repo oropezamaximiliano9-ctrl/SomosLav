@@ -9,12 +9,20 @@ export default defineConfig({
     chunkSizeWarningLimit: 2000,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom"],
-          firebase: ["firebase/app", "firebase/firestore"],
-          pdf: ["jspdf", "html-to-image"],
-          ui: ["lucide-react"],
-          motion: ["motion"]
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/react-router')) {
+            return 'vendor';
+          }
+          if (id.includes('/firebase/') || id.includes('/@firebase/')) {
+            return 'firebase';
+          }
+          if (id.includes('/lucide-react/')) {
+            return 'ui';
+          }
+          if (id.includes('/motion/') || id.includes('/framer-motion/')) {
+            return 'motion';
+          }
         }
       }
     }
