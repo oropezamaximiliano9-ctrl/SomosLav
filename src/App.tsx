@@ -8,6 +8,7 @@ const LoginPage = lazy(() => import('./pages/LoginPage'));
 const AssociateScanner = lazy(() => import('./pages/AssociateScanner'));
 const AssociateSimulator = lazy(() => import('./pages/AssociateSimulator'));
 const AssociateAssignPreRegistered = lazy(() => import('./pages/AssociateAssignPreRegistered'));
+const ConditionsPage = lazy(() => import('./pages/ConditionsPage'));
 const GlobalArrivalListener = lazy(() => import('./components/GlobalArrivalListener'));
 
 export const RoleContext = createContext<{
@@ -359,6 +360,7 @@ function AppContent() {
             <Route path="/scanner" element={<AssociateScanner />} />
             <Route path="/associate/link" element={<AssociateAssignPreRegistered />} />
             <Route path="/simulator" element={<AssociateSimulator />} />
+            <Route path="/condiciones" element={<ConditionsPage />} />
           </Routes>
         </Suspense>
 

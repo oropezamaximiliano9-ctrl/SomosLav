@@ -1029,11 +1029,52 @@ body.sheet-scroll-locked #app-scroll-container {
   gap: calc(12 * var(--u));
 }
 
+.landing-footer-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+
 .landing-footer-copy {
   font-family: "Geist", sans-serif;
   font-size: calc(13 * var(--u));
   color: rgba(10, 15, 35, 0.45);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.landing-footer-dot {
+  font-family: "Geist", sans-serif;
+  font-size: calc(13 * var(--u));
+  color: rgba(10, 15, 35, 0.3);
+}
+
+.landing-footer-terms-btn {
+  display: inline-block;
+  font-family: "Geist", sans-serif;
+  font-size: calc(13 * var(--u));
+  font-weight: 500;
+  color: rgba(10, 15, 35, 0.54);
+  background: transparent;
+  border: 0;
+  padding: calc(4 * var(--u)) 0;
+  margin: calc(-4 * var(--u)) 0;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: calc(3 * var(--u));
+  text-decoration-color: rgba(10, 15, 35, 0.24);
+  transition: color 140ms ease;
+}
+
+.landing-footer-terms-btn:active {
+  color: #0A0F23;
+}
+
+.landing-footer-terms-btn:focus-visible {
+  outline: 2px solid #0f55d8;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .landing-footer-location {

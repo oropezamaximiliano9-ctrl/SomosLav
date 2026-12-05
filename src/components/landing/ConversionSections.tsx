@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const WHATSAPP_NUMBER = '529212393938';
 const WHATSAPP_PREFILL = 'Hola, me interesa el servicio de lavandería';
@@ -112,7 +113,13 @@ export const ConversionSections: React.FC = () => {
           </div>
 
           <div className="landing-footer-bottom">
-            <span className="landing-footer-copy">© {new Date().getFullYear()} Somos</span>
+            <div className="landing-footer-legal">
+              <span className="landing-footer-copy">© {new Date().getFullYear()} Somos</span>
+              <span className="landing-footer-dot" aria-hidden="true">·</span>
+              <Link to="/condiciones" className="landing-footer-terms-btn">
+                Condiciones
+              </Link>
+            </div>
             <span className="landing-footer-location">Coatzacoalcos</span>
           </div>
         </div>
