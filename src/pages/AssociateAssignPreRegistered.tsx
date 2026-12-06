@@ -24,8 +24,6 @@ export default function AssociateAssignPreRegistered() {
   // Success state
   const [successData, setSuccessData] = useState<{ name: string, bagId: string } | null>(null);
 
-  const [prefTime, setPrefTime] = useState<string>("Mañana (8:00 AM – 10:00 AM)");
-
   const lookupCustomerByPhone = async (phoneValue: string) => {
     setLoading(true);
     setSearchError("");
@@ -38,9 +36,6 @@ export default function AssociateAssignPreRegistered() {
       const uDoc = snap.docs[0];
       const uData = uDoc.data();
       setFoundUser({ id: uDoc.id, ...uData } as any);
-      if (uData.preferredTime) {
-        setPrefTime(uData.preferredTime);
-      }
     } catch {
       setSearchError("No encontrado. Intenta con otro teléfono.");
       setFoundUser(null);
@@ -93,7 +88,7 @@ export default function AssociateAssignPreRegistered() {
           addressColonia: existingUser.addressColonia || null,
           addressCalle: existingUser.addressCalle || null,
           addressNumero: existingUser.addressNumero || null,
-          preferredTime: prefTime,
+          preferredTime: existingUser.preferredTime || "",
           addressReferences: existingUser.addressReferences || "",
           distanceKm: distKm
         });
@@ -107,7 +102,7 @@ export default function AssociateAssignPreRegistered() {
           addressColonia: null,
           addressCalle: null,
           addressNumero: null,
-          preferredTime: prefTime,
+          preferredTime: "",
           addressReferences: "",
           credits: 0.0,
           createdAt: new Date().toISOString()
@@ -220,56 +215,13 @@ export default function AssociateAssignPreRegistered() {
                      <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                      <span>Cliente Encontrado</span>
                   </div>
-                  <h1 className="text-2xl font-bold text-slate-900 leading-tight truncate px-2 block">{foundUser.name}</h1>
+                  <h1 className="text-2xl font-bold text-slate-900 leading-tight truncate px-2 block">{foundUser.name || foundUser.phone}</h1>
                   <p className="text-sm text-gray-400 mt-1 font-mono">{foundUser.phone}</p>
                </div>
 
-               {/* Selectable Options (Horario Preferido) */}
-               <div className="w-full bg-slate-50/70 border border-slate-100 rounded-2xl p-4 space-y-3 text-left">
-                 {/* Horario de Entrega Preferido */}
-                 <div className="space-y-2">
-                   <label className="text-[10px] uppercase tracking-widest font-extrabold text-slate-400 block">Horario de Entrega Preferido</label>
-                   <div className="grid grid-cols-2 gap-2.5">
-                     {/* Mañana Card */}
-                     <motion.button
-                       whileTap={{ scale: 0.98 }}
-                       type="button"
-                       onClick={() => setPrefTime("Mañana (8:00 AM – 10:00 AM)")}
-                       className={`relative py-2.5 px-3 rounded-xl border text-center transition-all duration-200 focus:outline-none flex flex-col items-center justify-center cursor-pointer ${
-                         prefTime === "Mañana (8:00 AM – 10:00 AM)"
-                           ? "bg-blue-50/80 border-[#0f55d8] border-2 shadow-2xs"
-                           : "bg-white border-slate-200"
-                       }`}
-                     >
-                       <span className={`font-black text-sm tracking-tight block ${prefTime === "Mañana (8:00 AM – 10:00 AM)" ? "text-[#0f55d8]" : "text-slate-800"}`}>
-                         Mañana
-                       </span>
-                       <span className="text-[11px] leading-tight text-gray-500 font-bold block mt-0.5">
-                         8 AM-10 AM
-                       </span>
-                     </motion.button>
-
-                     {/* Noche Card */}
-                     <motion.button
-                       whileTap={{ scale: 0.98 }}
-                       type="button"
-                       onClick={() => setPrefTime("Noche (8:00 PM – 10:00 PM)")}
-                       className={`relative py-2.5 px-3 rounded-xl border text-center transition-all duration-200 focus:outline-none flex flex-col items-center justify-center cursor-pointer ${
-                         prefTime === "Noche (8:00 PM – 10:00 PM)"
-                           ? "bg-blue-50/80 border-[#0f55d8] border-2 shadow-2xs"
-                           : "bg-white border-slate-200"
-                       }`}
-                     >
-                       <span className={`font-black text-sm tracking-tight block ${prefTime === "Noche (8:00 PM – 10:00 PM)" ? "text-[#0f55d8]" : "text-slate-800"}`}>
-                         Noche
-                       </span>
-                       <span className="text-[11px] leading-tight text-gray-500 font-bold block mt-0.5">
-                         8 PM-10 PM
-                       </span>
-                     </motion.button>
-                   </div>
-                 </div>
-               </div>
+               <p className="text-xs text-slate-500 bg-slate-50 border border-slate-100 rounded-xl px-4 py-3">
+                 La entrega y el horario se coordinan directamente por WhatsApp.
+               </p>
 
                <div className="pt-2 space-y-2">
                   <button

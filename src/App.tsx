@@ -9,7 +9,6 @@ const AssociateScanner = lazy(() => import('./pages/AssociateScanner'));
 const AssociateSimulator = lazy(() => import('./pages/AssociateSimulator'));
 const AssociateAssignPreRegistered = lazy(() => import('./pages/AssociateAssignPreRegistered'));
 const ConditionsPage = lazy(() => import('./pages/ConditionsPage'));
-const GlobalArrivalListener = lazy(() => import('./components/GlobalArrivalListener'));
 
 export const RoleContext = createContext<{
   role: 'customer' | 'associate' | 'admin';
@@ -363,12 +362,6 @@ function AppContent() {
             <Route path="/condiciones" element={<ConditionsPage />} />
           </Routes>
         </Suspense>
-
-        {(role === 'associate' || role === 'admin') && (
-          <Suspense fallback={null}>
-            <GlobalArrivalListener />
-          </Suspense>
-        )}
       </main>
     </div>
   );

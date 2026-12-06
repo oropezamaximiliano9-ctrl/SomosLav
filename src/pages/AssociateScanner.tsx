@@ -1,10 +1,9 @@
 import { Link, useSearchParams, useNavigate, Navigate } from "react-router-dom";
-import { Camera, X } from "lucide-react";
+import { Camera, Play, X } from "lucide-react";
 import { useContext, useState } from "react";
 import { RoleContext } from "../App";
 import { Scanner } from "@yudiel/react-qr-scanner";
 import { extractBagId } from "../utils/qr";
-import PushNotificationBanner from "../components/PushNotificationBanner";
 
 export default function AssociateScanner() {
   const [searchParams] = useSearchParams();
@@ -24,12 +23,6 @@ export default function AssociateScanner() {
 
   return (
     <div className="flex-1 flex flex-col pt-4 h-full pb-12 overflow-y-auto px-4">
-      
-      {/* Push Notification prompt for Associates */}
-      <div className="w-full max-w-md mx-auto">
-        <PushNotificationBanner userRole={role} userName="Asociado Sucursal" />
-      </div>
-
       {/* Upper Navigation Action */}
       <div className="mb-4 mt-1 shrink-0 w-full max-w-md mx-auto">
         <Link 
@@ -101,6 +94,13 @@ export default function AssociateScanner() {
           )}
         </div>
 
+        <Link
+          to="/simulator"
+          className="flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 font-semibold rounded-xl transition-colors w-full text-sm shadow-2xs"
+        >
+          <Play className="w-4 h-4 text-amber-500" />
+          <span>Simulador de Flujo</span>
+        </Link>
       </div>
 
     </div>

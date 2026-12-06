@@ -6,8 +6,6 @@ import { doc, getDoc, updateDoc, setDoc, getDocs, collection } from "firebase/fi
 import { RoleContext } from "../App";
 import { db } from "../firebase";
 import { getColoniaDistance } from "../utils/distance";
-import { triggerLocalNotification } from "../utils/pushNotifications";
-import { playArrivalChime } from "../utils/audio";
 import { BagCustomerArrivalView } from "../components/bagflow/BagCustomerArrivalView";
 import { BagProcessingAndDeliveryView } from "../components/bagflow/BagProcessingAndDeliveryView";
 import { BagReceiptTicket } from "../components/bagflow/BagReceiptTicket";
@@ -31,7 +29,6 @@ export default function BagFlow() {
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [delivering, setDelivering] = useState(false);
   const [showDeliverySuccess, setShowDeliverySuccess] = useState(false);
-  const [prefTime, setPrefTime] = useState("Mañana (8:00 AM – 10:00 AM)");
 
   const [washMinutes, setWashMinutes] = useState("");
   const [dryMinutes, setDryMinutes] = useState("");
@@ -39,16 +36,8 @@ export default function BagFlow() {
   const [transportKm, setTransportKm] = useState("");
   const [startingProcess, setStartingProcess] = useState(false);
 
-  // Customer arrival notification state
-  const [notifyingArrival, setNotifyingArrival] = useState(false);
-  const [arrivalNotified, setArrivalNotified] = useState(false);
-
   useEffect(() => {
     if (!bag) return;
-
-    if (bag.user?.preferredTime) {
-      setPrefTime(bag.user.preferredTime);
-    }
 
     if (bag.activeOrder?.financialCalc?.transportKm !== undefined && bag.activeOrder?.financialCalc?.transportKm !== "") {
       setTransportKm(String(bag.activeOrder.financialCalc.transportKm));
@@ -92,7 +81,6 @@ export default function BagFlow() {
       const bagData = bagSnap.data() as any;
       let userData: any = null;
       let activeOrder: any = null;
-      let latestNotice: any = null;
 
       if (bagData.status === "assigned" && bagData.userId) {
         const userSnap = await getDoc(doc(db, "users", bagData.userId));
@@ -110,26 +98,9 @@ export default function BagFlow() {
             }
           }
         });
-
-        const noticesSnap = await getDocs(collection(db, "arrival_notices"));
-        let latestNoticeTime = 0;
-        noticesSnap.forEach((nSnap) => {
-          const nData = nSnap.data();
-          if (nData.bagId === id && nData.status !== "dismissed" && nData.status !== "attended") {
-            const time = nData.timestamp ? new Date(nData.timestamp).getTime() : 0;
-            if (time > latestNoticeTime && Date.now() - time < 4 * 60 * 60 * 1000) {
-              latestNoticeTime = time;
-              latestNotice = { id: nSnap.id, ...nData };
-            }
-          }
-        });
-
-        if (latestNotice) {
-          setArrivalNotified(true);
-        }
       }
 
-      setBag({ ...bagData, user: userData, activeOrder, activeArrivalNotice: latestNotice });
+      setBag({ ...bagData, user: userData, activeOrder });
 
       if (activeOrder) {
         const formattedDate = new Date(activeOrder.createdAt).toLocaleDateString("es-MX", {
@@ -162,43 +133,7 @@ export default function BagFlow() {
     return `https://wa.me/${mxPhone}`;
   };
 
-  const handleNotifyArrival = async () => {
-    if (!id || !bag?.user) return;
-    setNotifyingArrival(true);
-
-    const userName = bag.user.name || "Cliente";
-    const userPhone = bag.user.phone || "";
-    const deliveryPref = bag.user.deliveryPreference || "24 horas";
-
-    playArrivalChime();
-    triggerLocalNotification(
-      "🧺 ¡Cliente en Camino! - SOMOS",
-      `${userName} va en camino a dejar el cesto #${id} (${deliveryPref}).`,
-      `/cesto/${id}`
-    );
-
-    try {
-      const noticeId = `notice_${id}_${Date.now()}`;
-      await setDoc(doc(db, "arrival_notices", noticeId), {
-        id: noticeId,
-        bagId: id,
-        userId: bag.user.id || bag.userId,
-        userName,
-        userPhone,
-        deliveryPreference: deliveryPref,
-        status: "on_the_way",
-        timestamp: new Date().toISOString(),
-        createdAt: new Date().toISOString(),
-      });
-      setArrivalNotified(true);
-    } catch (err: any) {
-      alert("Error al enviar aviso: " + (err.message || "Intenta de nuevo"));
-    } finally {
-      setNotifyingArrival(false);
-    }
-  };
-
-  const handleReceiveBag = async (selectedDeliveryType?: string, preferredTimePreference?: string) => {
+  const handleReceiveBag = async (selectedDeliveryType?: string) => {
     setReceiving(true);
     try {
       if (!id) throw new Error("ID de cesto es requerido");
@@ -215,14 +150,11 @@ export default function BagFlow() {
 
       const userData = userSnap.data() as any;
       const pref = selectedDeliveryType || userData.deliveryPreference || "24 horas";
-      const nextPrefTime = preferredTimePreference || userData.preferredTime || "Mañana (8:00 AM – 10:00 AM)";
 
       await updateDoc(doc(db, "users", userData.id), {
         deliveryPreference: pref,
-        preferredTime: nextPrefTime,
       });
       userData.deliveryPreference = pref;
-      userData.preferredTime = nextPrefTime;
 
       const ordersSnap = await getDocs(collection(db, "orders"));
       let nextIdVal = 1;
@@ -432,14 +364,7 @@ export default function BagFlow() {
 
   // FLUJO 2: ASSIGNED BAG
   if (role === "customer") {
-    return (
-      <BagCustomerArrivalView
-        bag={bag}
-        arrivalNotified={arrivalNotified}
-        notifyingArrival={notifyingArrival}
-        onNotifyArrival={handleNotifyArrival}
-      />
-    );
+    return <BagCustomerArrivalView bag={bag} />;
   }
 
   if (bag.activeOrder && !orderConfirmed) {
@@ -475,8 +400,6 @@ export default function BagFlow() {
   return (
     <BagConfirmReceptionView
       bag={bag}
-      prefTime={prefTime}
-      setPrefTime={setPrefTime}
       receiving={receiving}
       onReceiveBag={handleReceiveBag}
     />

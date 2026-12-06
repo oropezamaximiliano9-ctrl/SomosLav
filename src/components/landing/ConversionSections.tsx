@@ -59,9 +59,7 @@ export const ConversionSections: React.FC = () => {
       <section className="conv-section wa-help-section" aria-labelledby="wa-help-heading">
         <div className="conv-inner wa-help-inner">
           <h2 id="wa-help-heading" className="wa-help-title">
-            Resolvemos
-            <br />
-            tus dudas
+            ¿Quieres más información?
           </h2>
           <a
             href={WHATSAPP_URL}
@@ -87,7 +85,6 @@ export const ConversionSections: React.FC = () => {
           <div className="landing-footer-top">
             <div className="landing-footer-brand">
               <span className="landing-footer-wordmark">SOMOS</span>
-              <span className="landing-footer-meta">Lavandería a domicilio</span>
             </div>
 
             <div className="landing-footer-socials" aria-label="Redes sociales">

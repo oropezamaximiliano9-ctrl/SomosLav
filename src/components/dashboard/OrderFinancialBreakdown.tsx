@@ -83,21 +83,26 @@ export function OrderFinancialBreakdown({ selectedOrder, onBack }: OrderFinancia
   };
 
   return (
-    <div className="space-y-4 w-full">
+    <div className="space-y-4 w-full text-left">
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-4">
-          <button onClick={onBack} className="p-2 rounded-full transition-colors cursor-pointer">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onBack}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+          >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
           </button>
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">#{String(selectedOrder.id || '').padStart(4, '0')}</h2>
-            <p className="text-sm text-gray-500">Desglose Financiero</p>
+            <h2 className="text-xl font-semibold text-gray-900 font-mono tabular-nums">
+              #{String(selectedOrder.id || '').padStart(4, '0')}
+            </h2>
+            <p className="text-xs text-gray-500">Desglose Financiero</p>
           </div>
         </div>
         {showResult && (
           <button
             onClick={() => setShowResult(false)}
-            className="text-sm font-medium text-[#0f55d8] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            className="text-xs font-semibold text-blue-600 hover:text-blue-700 px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 transition-colors cursor-pointer"
           >
             Editar cálculo
           </button>
@@ -105,35 +110,41 @@ export function OrderFinancialBreakdown({ selectedOrder, onBack }: OrderFinancia
       </div>
 
       {!showResult ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-6 md:p-8 w-full max-w-3xl mx-auto space-y-6">
-          <h3 className="text-base font-semibold text-gray-900 mb-4">Calculadora de Costos Operativos</h3>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div className="bg-white rounded-xl border border-gray-200 p-5 md:p-7 w-full max-w-3xl mx-auto space-y-5 shadow-2xs">
+          <h3 className="text-sm font-semibold text-gray-900">Calculadora de Costos Operativos</h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Peso Real (Kilos)</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                Peso Real (Kilos)
+              </label>
               <input
                 type="number"
                 value={weightKilos}
                 onChange={(e) => setWeightKilos(e.target.value)}
                 placeholder="Ej. 5"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-base focus:ring-1 focus:ring-[#0f55d8] focus:border-[#0f55d8] outline-none transition-colors"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Transporte (Km)</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                Transporte (Km)
+              </label>
               <input
                 type="number"
                 value={transportKm}
                 onChange={(e) => setTransportKm(e.target.value)}
                 placeholder="Ej. 2"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-base focus:ring-1 focus:ring-[#0f55d8] focus:border-[#0f55d8] outline-none transition-colors"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Lavado (Ciclos) *</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                Lavado (Ciclos) *
+              </label>
               <select
                 value={washMinutes}
                 onChange={(e) => setWashMinutes(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-base focus:ring-1 focus:ring-[#0f55d8] focus:border-[#0f55d8] outline-none transition-colors bg-white appearance-none"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors appearance-none"
               >
                 <option value="">Seleccionar...</option>
                 {CYCLE_OPTIONS.map((opt) => (
@@ -144,11 +155,13 @@ export function OrderFinancialBreakdown({ selectedOrder, onBack }: OrderFinancia
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Secado (Ciclos) *</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                Secado (Ciclos) *
+              </label>
               <select
                 value={dryMinutes}
                 onChange={(e) => setDryMinutes(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-base focus:ring-1 focus:ring-[#0f55d8] focus:border-[#0f55d8] outline-none transition-colors bg-white appearance-none"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors appearance-none"
               >
                 <option value="">Seleccionar...</option>
                 {CYCLE_OPTIONS.map((opt) => (
@@ -159,11 +172,11 @@ export function OrderFinancialBreakdown({ selectedOrder, onBack }: OrderFinancia
               </select>
             </div>
           </div>
-          <div className="flex justify-end border-t border-gray-100 pt-5">
+          <div className="flex justify-end border-t border-gray-100 pt-4">
             <button
               onClick={handleCalculate}
               disabled={!weightKilos || !washMinutes || !dryMinutes}
-              className="px-5 py-2.5 bg-[#0f55d8] text-white rounded-lg text-sm font-medium disabled:opacity-50 transition-colors cursor-pointer"
+              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold disabled:opacity-40 transition-colors cursor-pointer"
             >
               Calcular Costos
             </button>

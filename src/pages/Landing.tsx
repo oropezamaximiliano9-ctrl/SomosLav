@@ -6,6 +6,8 @@ import { dismissKeyboard } from '../utils/keyboard';
 
 let firestoreLoaderPromise: Promise<{
   db: typeof import('../firebase').db;
+  handleFirestoreError: typeof import('../firebase').handleFirestoreError;
+  OperationType: typeof import('../firebase').OperationType;
   firestore: typeof import('firebase/firestore');
 }> | null = null;
 
@@ -16,6 +18,8 @@ const loadFirestore = () => {
       import('firebase/firestore'),
     ]).then(([fb, firestore]) => ({
       db: fb.db,
+      handleFirestoreError: fb.handleFirestoreError,
+      OperationType: fb.OperationType,
       firestore,
     }));
   }
@@ -380,7 +384,7 @@ export default function Landing() {
         if (data.deliveryPreference) setDeliveryPreference(data.deliveryPreference);
         if (data.addressColonia) setAddressColonia(data.addressColonia);
         if (data.addressCalle) setAddressCalle(data.addressCalle);
-        if (data.preferredTime) setPreferredTime(data.preferredTime);
+        if (data.preferredTime && !preferredTime) setPreferredTime(data.preferredTime);
       } else {
         throw new Error('Phone not found in DB');
       }
@@ -393,7 +397,7 @@ export default function Landing() {
           if (user.deliveryPreference) setDeliveryPreference(user.deliveryPreference);
           if (user.addressColonia) setAddressColonia(user.addressColonia);
           if (user.addressCalle) setAddressCalle(user.addressCalle);
-          if (user.preferredTime) setPreferredTime(user.preferredTime);
+          if (user.preferredTime && !preferredTime) setPreferredTime(user.preferredTime);
         }
       } catch {}
     }
@@ -433,57 +437,114 @@ export default function Landing() {
     }, 310);
   };
 
-  const dbPreregister = async (distanceKmValue: number) => {
-    const { db, firestore } = await loadFirestore();
-    const usersQuery = firestore.query(
-      firestore.collection(db, 'users'),
-      firestore.where('phone', '==', phone.trim())
-    );
-    const usersSnap = await firestore.getDocs(usersQuery);
+  const dbPreregister = async (
+    distanceKmValue: number,
+    submittedAddressCalle: string,
+    submittedAddressColonia: string
+  ) => {
+    const { db, firestore, handleFirestoreError, OperationType } = await loadFirestore();
+    const cleanedPhone = phone.trim().slice(0, 20);
+    const cleanedCalle = submittedAddressCalle.trim().slice(0, 240);
+    const cleanedColonia =
+      submittedAddressColonia.trim() &&
+      submittedAddressColonia.trim().toLowerCase() !== cleanedCalle.toLowerCase()
+        ? submittedAddressColonia.trim().slice(0, 160)
+        : '';
+    const cleanedPrefTime = preferredTime.trim().slice(0, 120);
+    const nowIso = new Date().toISOString();
+
+    let usersSnap;
+    try {
+      const usersQuery = firestore.query(
+        firestore.collection(db, 'users'),
+        firestore.where('phone', '==', cleanedPhone),
+        firestore.limit(1)
+      );
+      usersSnap = await firestore.getDocs(usersQuery);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'users');
+    }
+
     let userId: string;
+    let resolvedName = name.trim().slice(0, 120);
+    let resolvedDistKm: number | null =
+      distanceKmValue || (cleanedColonia ? getColoniaDistance(cleanedColonia) : null);
 
     if (!usersSnap.empty) {
       const docSnap = usersSnap.docs[0];
       userId = docSnap.id;
       const existingUser = docSnap.data();
 
-      const resolvedName = name || existingUser.name || '';
-      const pref = deliveryPreference || existingUser.deliveryPreference || '';
-      const col = addressColonia || existingUser.addressColonia || null;
-      const calle = addressCalle || existingUser.addressCalle || null;
-      const prefTime = preferredTime || existingUser.preferredTime || '';
-      const distKm = distanceKmValue || (col ? getColoniaDistance(col) : existingUser.distanceKm || null);
+      resolvedName = (resolvedName || existingUser.name || '').slice(0, 120);
+      const pref = (deliveryPreference || existingUser.deliveryPreference || '24 horas').slice(0, 60);
+      const col = cleanedColonia || existingUser.addressColonia || null;
+      const calle = cleanedCalle || existingUser.addressCalle || null;
+      const prefTime = cleanedPrefTime || existingUser.preferredTime || '';
+      resolvedDistKm =
+        distanceKmValue || (col ? getColoniaDistance(col) : existingUser.distanceKm || null);
 
-      if (distKm) localStorage.setItem('user_distance_km', String(distKm));
+      if (resolvedDistKm) localStorage.setItem('user_distance_km', String(resolvedDistKm));
 
-      await firestore.updateDoc(firestore.doc(db, 'users', userId), {
-        name: resolvedName,
-        deliveryPreference: pref,
-        addressColonia: col,
-        addressCalle: calle,
-        preferredTime: prefTime,
-        distanceKm: distKm,
-      });
+      try {
+        await firestore.updateDoc(firestore.doc(db, 'users', userId), {
+          name: resolvedName,
+          deliveryPreference: pref,
+          addressColonia: col,
+          addressCalle: calle,
+          preferredTime: prefTime,
+          distanceKm: resolvedDistKm,
+          updatedAt: nowIso,
+          lastRequestAt: nowIso,
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.UPDATE, `users/${userId}`);
+      }
     } else {
-      userId = 'USR-' + Math.random().toString(36).substr(2, 9);
-      const distKm = distanceKmValue || (addressColonia ? getColoniaDistance(addressColonia) : null);
+      userId = 'USR-' + Math.random().toString(36).slice(2, 11);
 
-      if (distKm) localStorage.setItem('user_distance_km', String(distKm));
+      if (resolvedDistKm) localStorage.setItem('user_distance_km', String(resolvedDistKm));
 
-      await firestore.setDoc(firestore.doc(db, 'users', userId), {
-        id: userId,
-        name: name || '',
-        phone: phone.trim(),
-        deliveryPreference,
-        addressColonia: addressColonia || null,
-        addressCalle: addressCalle || null,
-        addressNumero: '',
-        preferredTime,
-        addressReferences: '',
-        distanceKm: distKm,
-        credits: 0.0,
-        createdAt: new Date().toISOString(),
+      try {
+        await firestore.setDoc(firestore.doc(db, 'users', userId), {
+          id: userId,
+          name: resolvedName,
+          phone: cleanedPhone,
+          deliveryPreference: (deliveryPreference || '24 horas').slice(0, 60),
+          addressColonia: cleanedColonia || null,
+          addressCalle: cleanedCalle || null,
+          addressNumero: '',
+          preferredTime: cleanedPrefTime,
+          addressReferences: '',
+          distanceKm: resolvedDistKm,
+          credits: 0.0,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          lastRequestAt: nowIso,
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.CREATE, `users/${userId}`);
+      }
+    }
+
+    const requestId = `REQ-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    try {
+      await firestore.setDoc(firestore.doc(db, 'basket_requests', requestId), {
+        id: requestId,
+        userId,
+        name: resolvedName,
+        phone: cleanedPhone,
+        addressCalle: cleanedCalle,
+        addressColonia: cleanedColonia || null,
+        distanceKm: resolvedDistKm,
+        preferredTime: cleanedPrefTime,
+        status: 'pending',
+        assignedBagId: null,
+        notes: '',
+        createdAt: nowIso,
+        updatedAt: nowIso,
       });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, `basket_requests/${requestId}`);
     }
   };
 
@@ -499,15 +560,21 @@ export default function Landing() {
       return;
     }
 
-    const fullAddress = addressCalle.trim() || addressColonia.trim();
+    const trimmedCalle = addressCalle.trim();
+    const trimmedColonia = addressColonia.trim();
+    const fullAddress = trimmedCalle || trimmedColonia;
     if (!fullAddress) {
       setFormError('Por favor ingresa tu dirección.');
       calleInputRef.current?.focus({ preventScroll: true });
       return;
     }
 
-    if (!addressCalle.trim()) setAddressCalle(fullAddress);
-    if (!addressColonia.trim()) setAddressColonia(fullAddress);
+    const distinctColonia =
+      trimmedColonia && trimmedColonia.toLowerCase() !== fullAddress.toLowerCase()
+        ? trimmedColonia
+        : '';
+
+    if (!trimmedCalle) setAddressCalle(fullAddress);
 
     dismissKeyboard();
     setFormStep('verifying');
@@ -531,7 +598,7 @@ export default function Landing() {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     try {
-      await dbPreregister(distance);
+      await dbPreregister(distance, fullAddress, distinctColonia);
     } catch (err) {
       console.warn('API preregister fallback to client storage:', err);
     } finally {
@@ -542,7 +609,7 @@ export default function Landing() {
           name,
           phone,
           deliveryPreference,
-          addressColonia: fullAddress,
+          addressColonia: distinctColonia || null,
           addressCalle: fullAddress,
           preferredTime,
           distanceKm: distVal,

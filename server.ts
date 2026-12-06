@@ -262,11 +262,6 @@ async function startServer() {
     app.use(
       express.static(distPath, {
         index: false,
-        setHeaders: (res, filePath) => {
-          if (filePath.endsWith("sw.js")) {
-            res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-          }
-        },
       })
     );
     app.get("*", sendIndexHtml);

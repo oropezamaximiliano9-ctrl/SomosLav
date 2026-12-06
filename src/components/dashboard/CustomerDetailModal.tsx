@@ -1,4 +1,12 @@
-import { ArrowLeft, Edit2, Loader2, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Edit2, Loader2, ChevronRight, MessageCircle, Trash2 } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  formatAddressLine,
+  formatCustomerDisplayTitle,
+  formatPhoneMX,
+  formatShortDateTime,
+} from "../../utils/requests";
 
 interface CustomerDetailModalProps {
   selectedCustomer: any;
@@ -7,9 +15,11 @@ interface CustomerDetailModalProps {
   editingCustomer: any | null;
   setEditingCustomer: (c: any | null) => void;
   savingCustomer: boolean;
+  deletingCustomer: boolean;
   onBack: () => void;
   onSelectOrder: (order: any) => void;
   onSaveCustomerDetails: (customer: any) => Promise<void>;
+  onDeleteCustomer: (customer: any, includeRelated: boolean) => Promise<void>;
   formatBagId: (id: string) => string;
 }
 
@@ -20,37 +30,61 @@ export function CustomerDetailModal({
   editingCustomer,
   setEditingCustomer,
   savingCustomer,
+  deletingCustomer,
   onBack,
   onSelectOrder,
   onSaveCustomerDetails,
-  formatBagId
+  onDeleteCustomer,
+  formatBagId,
 }: CustomerDetailModalProps) {
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
   if (!selectedCustomer) return null;
+
+  const displayTitle = formatCustomerDisplayTitle(selectedCustomer);
+  const waHref = buildWhatsAppHref(selectedCustomer.phone);
+  const addressLine = formatAddressLine(
+    selectedCustomer.addressCalle,
+    selectedCustomer.addressColonia,
+    selectedCustomer.addressNumero
+  );
 
   return (
     <div className="space-y-6 w-full text-left pb-10">
-      {/* Back button */}
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onBack}
-          className="p-2 rounded-lg transition-colors border border-transparent cursor-pointer"
-        >
-          <ArrowLeft className="w-5 h-5 text-gray-600" />
-        </button>
-        <div>
-          <span className="text-[9px] uppercase font-bold text-blue-600 font-mono tracking-wider">
-            Historial de Cliente
-          </span>
-          <h3 className="font-semibold text-lg text-gray-900 leading-none">
-            {selectedCustomer.name}
-          </h3>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            onClick={onBack}
+            className="p-2 rounded-lg transition-colors border border-transparent cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-5 h-5 text-gray-600" />
+          </button>
+          <div className="min-w-0">
+            <span className="text-[9px] uppercase font-bold text-blue-600 font-mono tracking-wider block">
+              Historial de Cliente
+            </span>
+            <h3 className="font-semibold text-lg text-gray-900 leading-tight truncate">
+              {displayTitle}
+            </h3>
+          </div>
         </div>
+
+        {waHref && (
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-1.5 bg-[#25D366] text-white text-xs font-bold px-3 py-2 rounded-lg"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            WhatsApp
+          </a>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: Profile details */}
         <div className="md:col-span-5 space-y-6">
-          <div className="bg-white border border-gray-100 p-5 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-2">
               <h4 className="font-semibold text-xs text-gray-500 uppercase tracking-widest font-mono">
                 Datos de Cliente
@@ -66,65 +100,112 @@ export function CustomerDetailModal({
             <div className="space-y-3 text-[13px] text-slate-700">
               <div>
                 <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
+                  Nombre:
+                </span>
+                <span className="text-gray-900 font-semibold">
+                  {selectedCustomer.name?.trim() || (
+                    <span className="text-gray-400 italic font-normal">Sin nombre registrado</span>
+                  )}
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
                   Contacto:
                 </span>
                 <span className="font-mono text-gray-900 font-medium">
-                  {selectedCustomer.phone}
+                  {formatPhoneMX(selectedCustomer.phone)}
                 </span>
               </div>
               <div>
                 <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
                   Dirección:
                 </span>
-                <span className="text-gray-900 font-bold">
-                  {selectedCustomer.addressCalle || "Sin calle registrada"}
+                <span className="text-gray-900 font-bold break-words">
+                  {addressLine || "Sin dirección registrada"}
                 </span>
-                {selectedCustomer.addressCalle?.trim() !==
-                  (selectedCustomer.addressColonia || "").trim() && (
+                {typeof selectedCustomer.distanceKm === "number" &&
+                  selectedCustomer.distanceKm > 0 && (
+                    <span className="text-gray-500 block text-xs mt-0.5 font-mono">
+                      Distancia estimada: ~{selectedCustomer.distanceKm.toFixed(1)} km
+                    </span>
+                  )}
+                {selectedCustomer.addressReferences?.trim() && (
                   <span className="text-gray-500 block text-xs mt-0.5">
-                    Colonia: {selectedCustomer.addressColonia || "Mostrador / General"}
+                    Ref: {selectedCustomer.addressReferences.trim()}
                   </span>
                 )}
               </div>
               <div>
                 <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
-                  Preferencia de Entrega:
-                </span>
-                <span
-                  translate="no"
-                  className={`notranslate ${
-                    selectedCustomer.orderCount === 0
-                      ? "text-gray-400 italic text-xs block font-medium"
-                      : "text-gray-950 font-semibold"
-                  }`}
-                >
-                  {selectedCustomer.orderCount === 0
-                    ? "No seleccionada aún (Pendiente de visita al punto)"
-                    : selectedCustomer.deliveryPreference || "24 horas"}
-                </span>
-              </div>
-              <div>
-                <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
-                  Horario de Entrega:
+                  Fecha / Horario Elegido:
                 </span>
                 <span
                   className={
-                    selectedCustomer.orderCount === 0
-                      ? "text-gray-400 italic text-xs block font-medium"
-                      : "text-gray-950 font-semibold"
+                    selectedCustomer.preferredTime?.trim()
+                      ? "text-[#0f55d8] font-bold"
+                      : "text-gray-400 italic text-xs block font-medium"
                   }
                 >
-                  {selectedCustomer.orderCount === 0
-                    ? "No especificado (Pendiente de visita al punto)"
-                    : selectedCustomer.preferredTime || "No especificado"}
+                  {selectedCustomer.preferredTime?.trim() || "No especificado"}
                 </span>
               </div>
+              {(selectedCustomer.lastRequestAt || selectedCustomer.createdAt) && (
+                <div>
+                  <span className="text-[10px] uppercase font-bold text-gray-400 font-mono block">
+                    Último registro:
+                  </span>
+                  <span className="text-gray-600 text-xs font-medium">
+                    {formatShortDateTime(
+                      selectedCustomer.lastRequestAt || selectedCustomer.createdAt
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="pt-3 border-t border-slate-100">
+              {!confirmingDelete ? (
+                <button
+                  type="button"
+                  disabled={deletingCustomer}
+                  onClick={() => setConfirmingDelete(true)}
+                  className="w-full py-2 px-3 rounded-lg border border-red-200 bg-red-50/70 text-red-600 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Eliminar este cliente
+                </button>
+              ) : (
+                <div className="bg-red-50 border border-red-200 rounded-lg p-3 space-y-2.5">
+                  <p className="text-xs text-red-800 font-medium leading-snug">
+                    ¿Eliminar este cliente junto con sus órdenes y solicitudes? Su cesto asignado
+                    quedará disponible.
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={deletingCustomer}
+                      onClick={() => setConfirmingDelete(false)}
+                      className="flex-1 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      disabled={deletingCustomer}
+                      onClick={() => void onDeleteCustomer(selectedCustomer, true)}
+                      className="flex-1 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {deletingCustomer && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      Confirmar
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: History list */}
-        <div className="md:col-span-7 bg-white border border-gray-100 p-5 space-y-4">
+        <div className="md:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <h4 className="font-semibold text-xs text-gray-700 uppercase tracking-wider font-mono">
               Historial de Órdenes ({customerOrders.length})
@@ -172,7 +253,7 @@ export function CustomerDetailModal({
                       <span>Cesto: {formatBagId(o.bagId)}</span>
                       <span className="text-slate-300">•</span>
                       <span translate="no" className="notranslate">
-                        Plan: {o.deliveryType || "Estándar"}
+                        Plan: {o.deliveryType || "24 horas"}
                       </span>
                     </div>
                   </div>
@@ -183,13 +264,13 @@ export function CustomerDetailModal({
                         {new Date(o.createdAt).toLocaleDateString(undefined, {
                           day: "2-digit",
                           month: "2-digit",
-                          year: "numeric"
+                          year: "numeric",
                         })}
                       </span>
                       <span className="text-xs font-medium">
                         {new Date(o.createdAt).toLocaleTimeString([], {
                           hour: "2-digit",
-                          minute: "2-digit"
+                          minute: "2-digit",
                         })}
                       </span>
                     </div>
@@ -210,10 +291,9 @@ export function CustomerDetailModal({
         </div>
       </div>
 
-      {/* Editing Customer Modal */}
       {editingCustomer && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-none w-full max-w-md p-6 flex flex-col items-stretch text-left">
+          <div className="bg-white rounded-xl w-full max-w-md p-6 flex flex-col items-stretch text-left max-h-[90vh] overflow-y-auto">
             <h2 className="text-sm font-bold mb-4 font-mono uppercase tracking-widest text-slate-800">
               Editar Perfil de Cliente
             </h2>
@@ -222,16 +302,16 @@ export function CustomerDetailModal({
                 e.preventDefault();
                 await onSaveCustomerDetails(editingCustomer);
               }}
-              className="space-y-4"
+              className="space-y-3.5"
             >
               <div>
                 <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 ml-1">
-                  Nombre
+                  Nombre (opcional)
                 </label>
                 <input
-                  required
                   type="text"
-                  className="w-full px-3 py-2 border border-slate-100 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  placeholder="Ej. María López"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
                   value={editingCustomer.name || ""}
                   onChange={(e) =>
                     setEditingCustomer({ ...editingCustomer, name: e.target.value })
@@ -245,7 +325,7 @@ export function CustomerDetailModal({
                 <input
                   required
                   type="text"
-                  className="w-full px-3 py-2 border border-slate-100 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white font-mono"
                   value={editingCustomer.phone || ""}
                   onChange={(e) =>
                     setEditingCustomer({ ...editingCustomer, phone: e.target.value })
@@ -254,11 +334,11 @@ export function CustomerDetailModal({
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 ml-1">
-                  Calle y Número
+                  Dirección (Calle y Número)
                 </label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 border border-slate-100 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
                   value={editingCustomer.addressCalle || ""}
                   onChange={(e) =>
                     setEditingCustomer({ ...editingCustomer, addressCalle: e.target.value })
@@ -271,12 +351,45 @@ export function CustomerDetailModal({
                 </label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 border border-slate-100 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
                   value={editingCustomer.addressColonia || ""}
                   onChange={(e) =>
                     setEditingCustomer({
                       ...editingCustomer,
-                      addressColonia: e.target.value
+                      addressColonia: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 ml-1">
+                  Fecha / Horario Elegido
+                </label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  value={editingCustomer.preferredTime || ""}
+                  onChange={(e) =>
+                    setEditingCustomer({
+                      ...editingCustomer,
+                      preferredTime: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 ml-1">
+                  Referencias de domicilio
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej. Casa blanca con portón negro"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-xs bg-slate-50 focus:bg-white"
+                  value={editingCustomer.addressReferences || ""}
+                  onChange={(e) =>
+                    setEditingCustomer({
+                      ...editingCustomer,
+                      addressReferences: e.target.value,
                     })
                   }
                 />

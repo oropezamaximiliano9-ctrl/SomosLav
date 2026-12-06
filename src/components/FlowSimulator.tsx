@@ -109,7 +109,7 @@ export default function FlowSimulator() {
           addressColonia: "Las Palmas",
           addressCalle: "Paseo de las Palmas",
           addressNumero: "209",
-          preferredTime: "Mañana (8:00 AM – 10:00 AM)"
+          preferredTime: "Hoy"
         },
         "USR-jaime123"
       );

@@ -5,28 +5,56 @@
       "description": "User customer profile for the laundry service",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "phone": { "type": "string" },
-        "deliveryPreference": { "type": "string" },
-        "addressColonia": { "type": "string" },
-        "addressCalle": { "type": "string" },
-        "addressNumero": { "type": "string" },
-        "preferredTime": { "type": "string" },
-        "addressReferences": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "deliveryPreference": { "type": "string", "maxLength": 60 },
+        "addressColonia": { "type": "string", "maxLength": 160 },
+        "addressCalle": { "type": "string", "maxLength": 240 },
+        "addressNumero": { "type": "string", "maxLength": 40 },
+        "preferredTime": { "type": "string", "maxLength": 120 },
+        "addressReferences": { "type": "string", "maxLength": 300 },
+        "distanceKm": { "type": "number" },
         "credits": { "type": "number" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastRequestAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["id", "name", "phone"]
+      "required": ["id", "phone"]
+    },
+    "BasketRequest": {
+      "title": "BasketRequest",
+      "description": "Incoming basket delivery lead submitted from the landing page form",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "addressCalle": { "type": "string", "maxLength": 240 },
+        "addressColonia": { "type": "string", "maxLength": 160 },
+        "distanceKm": { "type": "number" },
+        "preferredTime": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "contacted", "delivered", "cancelled"]
+        },
+        "assignedBagId": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "phone", "addressCalle", "status", "createdAt"]
     },
     "Bag": {
       "title": "Bag",
       "description": "Laundry bag object",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "userId": { "type": "string" },
-        "status": { "type": "string", "enum": ["unassigned", "assigned"] }
+        "id": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["unassigned", "assigned"] },
+        "assignedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "status"]
     },
@@ -35,11 +63,11 @@
       "description": "Laundry service order mapping users, bags, status, and delivery type",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "bagId": { "type": "string" },
-        "userId": { "type": "string" },
+        "id": { "type": "string", "maxLength": 64 },
+        "bagId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
         "status": { "type": "string", "enum": ["pending", "processing", "completed"] },
-        "deliveryType": { "type": "string" },
+        "deliveryType": { "type": "string", "maxLength": 60 },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "bagId", "userId", "status"]
@@ -49,9 +77,9 @@
       "description": "Branch locations of the laundry",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "address": { "type": "string" },
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
         "isActive": { "type": "boolean" },
         "latitude": { "type": "number" },
         "longitude": { "type": "number" }
@@ -63,33 +91,20 @@
       "description": "System settings key-value pair",
       "type": "object",
       "properties": {
-        "key": { "type": "string" },
-        "value": { "type": "string" }
+        "key": { "type": "string", "maxLength": 100 },
+        "value": { "type": "string", "maxLength": 500 }
       },
       "required": ["key", "value"]
-    },
-    "ArrivalNotice": {
-      "title": "ArrivalNotice",
-      "description": "Customer notice that they are on their way or have arrived to drop off laundry",
-      "type": "object",
-      "properties": {
-        "id": { "type": "string" },
-        "bagId": { "type": "string" },
-        "userId": { "type": "string" },
-        "userName": { "type": "string" },
-        "userPhone": { "type": "string" },
-        "deliveryPreference": { "type": "string" },
-        "status": { "type": "string", "enum": ["on_the_way", "arrived", "attended", "dismissed"] },
-        "timestamp": { "type": "string", "format": "date-time" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["id", "bagId", "userId", "status"]
     }
   },
   "firestore": {
     "users": {
       "schema": "User",
       "description": "Collection of laundry customers"
+    },
+    "basket_requests": {
+      "schema": "BasketRequest",
+      "description": "Immutable queue of incoming basket requests from the landing page form"
     },
     "bags": {
       "schema": "Bag",
@@ -106,10 +121,6 @@
     "settings": {
       "schema": "Setting",
       "description": "System configuration parameters"
-    },
-    "arrival_notices": {
-      "schema": "ArrivalNotice",
-      "description": "Real-time client arrival alerts for associates"
     }
   }
 }
